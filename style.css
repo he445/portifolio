@@ -395,6 +395,17 @@ ul {
   letter-spacing: 0;
 }
 
+.demo-note {
+  max-width: 34rem;
+  margin-bottom: 14px;
+  color: var(--nevoa);
+  font: 500 0.95rem/1.45 var(--ui);
+}
+
+.feature-code {
+  margin-top: 20px;
+}
+
 .feature-lead {
   max-width: 34rem;
   margin-bottom: 30px;
