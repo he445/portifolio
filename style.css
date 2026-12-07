@@ -465,10 +465,120 @@ ul {
   max-width: 38rem;
 }
 
+.kicker {
+  margin-bottom: 10px;
+  color: var(--nevoa);
+  font: 600 0.875rem/1 var(--ui);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.highlights {
+  display: grid;
+  gap: 14px;
+  max-width: 34rem;
+  margin-bottom: 32px;
+  list-style: none;
+}
+
+.highlights li {
+  position: relative;
+  padding-left: 26px;
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+.highlights li::before {
+  content: "";
+  position: absolute;
+  top: 0.55em;
+  left: 0;
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+  background: var(--ipe);
+}
+
+/* Telas do Ojanuan: navegador ao fundo e celular sobreposto no canto. */
+.shots {
+  margin: 8px 0 0;
+}
+
+.shots-stage {
+  position: relative;
+  padding-bottom: clamp(28px, 6vw, 72px);
+}
+
+.shot-desktop {
+  width: 88%;
+  overflow: hidden;
+  border: 2px solid var(--tinta);
+  border-radius: 6px;
+  background: #fff;
+  box-shadow: 10px 10px 0 var(--ipe);
+}
+
+.shot-bar {
+  display: flex;
+  gap: 6px;
+  padding: 9px 12px;
+  border-bottom: 2px solid var(--tinta);
+  background: var(--papel);
+}
+
+.shot-bar i {
+  width: 10px;
+  height: 10px;
+  border: 1.5px solid var(--tinta);
+  border-radius: 50%;
+}
+
+.shot-desktop img,
+.shot-phone img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.shot-phone {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 26%;
+  max-width: 260px;
+  overflow: hidden;
+  border: clamp(4px, 0.8vw, 8px) solid var(--tinta);
+  border-radius: clamp(14px, 2.4vw, 28px);
+  background: #fff;
+}
+
+.shots figcaption {
+  max-width: 34rem;
+  margin-top: 26px;
+  color: var(--nevoa);
+  font: 500 0.95rem/1.45 var(--ui);
+}
+
+@media (max-width: 640px) {
+  .shot-desktop {
+    width: 92%;
+    box-shadow: 6px 6px 0 var(--ipe);
+  }
+
+  .shot-phone {
+    width: 34%;
+  }
+}
+
 @media (min-width: 900px) {
   .feature {
     grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
     gap: 72px;
+  }
+
+  .shots {
+    grid-column: 1 / -1;
+    margin-top: -16px;
   }
 }
 
@@ -698,5 +808,22 @@ ul {
 
   * {
     transition-duration: 0.01ms !important;
+  }
+}
+
+/* Link dentro de um parágrafo: acompanha a fonte do texto em volta. */
+.hero-lead .ink-link {
+  font: inherit;
+  font-weight: 600;
+}
+
+/* No celular, as telas vêm logo depois da descrição, antes do "Como é construído". */
+@media (max-width: 899px) {
+  .shots {
+    order: 1;
+  }
+
+  .feature-detail {
+    order: 2;
   }
 }

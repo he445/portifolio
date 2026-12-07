@@ -21,6 +21,7 @@ Depois, abra http://localhost:8000.
 | `script.js` | Menu que acompanha a rolagem, botão de copiar e-mail e ano do rodapé |
 | `assets/fonts/` | Bricolage Grotesque e Literata (variáveis, subconjunto latino), servidas do próprio site |
 | `assets/` | Currículo em PDF e imagem de pré-visualização para redes sociais (`og.png`) |
+| `assets/ojanuan/` | Capturas de tela do Ojanuan (com dados fictícios) usadas no projeto em destaque |
 
 ## Decisões
 
