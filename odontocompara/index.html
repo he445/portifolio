@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>OdontoCompara | Protótipo funcional</title>
+<meta name="description" content="Protótipo funcional do comparador de preços de materiais odontológicos: lista do semestre, comparação por loja e cálculo do jeito mais barato de comprar.">
+<meta name="theme-color" content="#1847C9">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#1847C9;--blue2:#0F3296;--blue3:#0B2A7E;--sky:#EEF3FF;--sky2:#DCE6FF;--pink:#E0335C;--pinkL:#FCE8ED;--ink:#0F1B3D;--ink2:#4A5577;--ink3:#7D88A8;--line:#E3E8F4;--green:#16A06A;--r:16px;--ease:cubic-bezier(.22,.7,.2,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font:400 15.5px/1.5 Figtree,system-ui,sans-serif;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+:focus-visible{outline:3px solid #FFB3C4;outline-offset:2px;border-radius:8px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 22px}
+.strip{background:var(--pink);color:#fff;text-align:center;font-size:12.5px;padding:7px 14px;line-height:1.35}
+header.top{background:var(--blue);color:#fff;position:sticky;top:0;z-index:30;transition:box-shadow .3s}
+header.top.sc{box-shadow:0 8px 24px -12px rgba(11,42,126,.6)}
+.bar{display:flex;align-items:center;gap:28px;height:68px}
+.logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:20px;letter-spacing:-.01em;text-decoration:none;color:#fff}
+.logo svg{width:28px;height:30px}
+nav.nv{margin-left:auto;display:flex;gap:26px;font-size:15.5px;font-weight:500}
+nav.nv a,nav.nv button{color:#fff;text-decoration:none;opacity:.92;display:flex;align-items:center;gap:7px}
+nav.nv a:hover,nav.nv button:hover{opacity:1}
+.pill{background:#fff;color:var(--blue);font-size:12px;font-weight:700;border-radius:999px;padding:1px 7px;min-width:22px;text-align:center;transition:transform .3s var(--ease)}
+.pill.bump{animation:bump .5s var(--ease)}
+@keyframes bump{40%{transform:scale(1.4)}}
+.hero{background:var(--blue);color:#fff;padding:22px 0 28px}
+.hero h1{font-size:clamp(30px,4.4vw,46px);font-weight:800;letter-spacing:-.025em;line-height:1.08}
+.ans{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px;font-size:13.5px}
+.ans span{background:rgba(255,255,255,.14);padding:5px 12px;border-radius:999px}
+.ans button{color:#fff;text-decoration:underline;text-underline-offset:3px;font-size:13.5px}
+.search{margin-top:22px;max-width:820px;display:flex;background:#fff;border-radius:14px;padding:6px;box-shadow:0 10px 30px -14px rgba(0,0,0,.35)}
+.search input{flex:1;border:0;outline:0;padding:10px 12px;font-size:16px;color:var(--ink);background:none;min-width:0}
+.search input::placeholder{color:var(--ink3)}
+.search button{background:var(--pink);color:#fff;font-weight:700;padding:10px 22px;border-radius:10px;transition:filter .2s}
+.search button:hover{filter:brightness(1.07)}
+.cats{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.cat{border:1px solid rgba(255,255,255,.4);color:#fff;padding:9px 15px;border-radius:999px;font-size:15px;transition:background-color .2s,color .2s,border-color .2s}
+.cat:hover{border-color:#fff}
+.cat.on{background:#fff;color:var(--blue);font-weight:700;border-color:#fff}
+
+main{padding:30px 0 0}
+.cat-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:30px;align-items:start}
+.lhead{display:flex;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.lhead h2{font-size:20px;font-weight:700}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:12px;font-weight:600;padding:11px 18px;transition:background-color .2s,transform .12s var(--ease),filter .2s,border-color .2s}
+.btn:active{transform:scale(.98)}
+.btn.out{border:1px solid var(--line);background:#fff;font-size:14px;padding:8px 13px}
+.btn.out:hover{border-color:var(--ink3)}
+.btn.blue{background:var(--blue);color:#fff}
+.btn.blue:hover{filter:brightness(1.1)}
+.btn.pink{background:var(--pink);color:#fff}
+.lhead .btn{margin-left:auto}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.card{text-align:left;border:1px solid var(--line);border-radius:var(--r);padding:8px 8px 12px;background:#fff;transition:border-color .2s,box-shadow .25s,transform .25s var(--ease);position:relative}
+.card:hover{transform:translateY(-2px);box-shadow:0 14px 28px -18px rgba(24,71,201,.45)}
+.card.on{border:2px solid var(--blue);padding:7px 7px 11px}
+.card .img{aspect-ratio:1;border-radius:11px;background:linear-gradient(180deg,#F3F6FF,#E9EFFE);display:grid;place-items:center;overflow:hidden}
+.card .img svg{width:82%;height:82%}
+.card b{display:block;font-weight:600;font-size:14.5px;line-height:1.25;margin:10px 4px 2px}
+.card small{display:block;font-size:12.5px;color:var(--ink3);margin:0 4px}
+.card .pr{font-weight:700;font-size:17px;margin:8px 4px 0}
+.card .from{font-size:12px;color:var(--ink3);margin:0 4px}
+.card .inl{font-size:12px;color:var(--pink);font-weight:600;margin:2px 4px 0}
+.empty{grid-column:1/-1;padding:40px 10px;text-align:center;color:var(--ink3)}
+
+.detail{position:sticky;top:88px;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:#fff}
+.dtop{display:grid;grid-template-columns:150px 1fr;gap:18px;padding:18px;background:var(--sky)}
+.dtop .img{border-radius:14px;background:#fff;display:grid;place-items:center;aspect-ratio:1}
+.dtop .img svg{width:86%;height:86%}
+.dtop .c{font-size:13px;color:var(--blue);font-weight:600}
+.dtop h3{font-size:27px;font-weight:700;letter-spacing:-.02em;line-height:1.12;margin:2px 0 6px}
+.dtop p{color:var(--ink2);font-size:14.5px}
+.dtop small{display:block;color:var(--ink3);font-size:13px;margin-top:6px}
+.dbody{padding:16px 18px 6px}
+.var{display:flex;gap:10px;align-items:center;margin-bottom:12px;font-size:13.5px;color:var(--ink2)}
+.var select{border:1px solid var(--line);border-radius:10px;padding:7px 10px;background:#fff}
+.why{background:var(--pinkL);border-radius:12px;padding:10px 14px;font-size:14.5px;margin-bottom:6px}
+.offer{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.2fr) auto;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.offer:last-child{border-bottom:0}
+.offer b{display:block;font-weight:600;font-size:15px;line-height:1.25}
+.offer small{font-size:12.5px;color:var(--ink3)}
+.track{height:22px;border-radius:6px;background:var(--sky);overflow:hidden;position:relative}
+.track i{position:absolute;inset:0 auto 0 0;background:#8AA6EA;border-radius:6px;transform-origin:left;animation:grow .7s var(--ease) both}
+.track i.best{background:var(--pink)}
+.track em{position:absolute;left:8px;top:2px;font-style:normal;font-size:11.5px;font-weight:700;color:#fff}
+@keyframes grow{from{transform:scaleX(0)}}
+.offer .p{text-align:right}
+.offer .p b{font-size:17px;font-weight:700}
+.offer .p small{display:block;white-space:nowrap}
+.dfoot{display:flex;gap:10px;align-items:center;padding:14px 18px 18px;border-top:1px solid var(--line);flex-wrap:wrap}
+.qty{display:flex;align-items:center;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.qty button{width:38px;height:42px;background:var(--sky);font-size:17px}
+.qty span{width:40px;text-align:center;font-weight:700}
+
+/* google */
+.seo{margin:56px 0 0;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:36px;align-items:center}
+.seo h2{font-size:clamp(26px,3vw,34px);font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.seo p{color:var(--ink2);margin-top:10px;max-width:46ch}
+.serp{border:1px solid var(--line);border-radius:18px;padding:18px 20px;background:#fff;box-shadow:0 20px 40px -30px rgba(15,27,61,.4);font-family:Arial,Helvetica,sans-serif}
+.serp .q{display:flex;align-items:center;gap:10px;border:1px solid #DFE1E5;border-radius:999px;padding:9px 16px;font-size:14.5px;color:#202124;margin-bottom:16px}
+.serp .q svg{width:16px;height:16px;flex:none}
+.res{display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start}
+.fav{width:28px;height:28px;border-radius:50%;background:var(--sky);display:grid;place-items:center}
+.fav svg{width:16px;height:16px}
+.res .site{font-size:13.5px;color:#202124;line-height:1.25}
+.res .site small{display:block;color:#4D5156;font-size:12px}
+.res h4{font:400 19px/1.3 Arial,sans-serif;color:#1A0DAB;margin:6px 0 3px}
+.res p{font-size:13.5px;color:#4D5156;line-height:1.5}
+.res .rich{display:flex;gap:14px;margin-top:6px;font-size:13px;color:#4D5156;flex-wrap:wrap}
+.res .rich b{color:#202124;font-weight:700}
+
+/* lista */
+.listband{background:var(--blue3);color:#fff;margin-top:64px;padding:56px 0 70px}
+.listband h2{font-size:clamp(28px,3.6vw,40px);font-weight:800;letter-spacing:-.025em;line-height:1.1}
+.listband .sub{color:#C9D5F7;max-width:56ch;margin-top:8px}
+.lgrid{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.15fr);gap:24px;margin-top:28px;align-items:start}
+.panel{background:#fff;color:var(--ink);border-radius:20px;padding:22px}
+.panel h3{font-size:17px;font-weight:700;margin-bottom:12px}
+.li{display:grid;grid-template-columns:44px 1fr auto auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.li .ic{width:44px;height:44px;border-radius:10px;background:var(--sky);display:grid;place-items:center}
+.li .ic svg{width:88%;height:88%}
+.li b{display:block;font-weight:500;font-size:14.5px;line-height:1.25}
+.li small{font-size:12.5px;color:var(--ink3)}
+.li .qty button{width:32px;height:34px;font-size:15px}
+.li .qty span{width:30px;font-size:14px}
+.x{width:30px;height:30px;border-radius:50%;color:var(--ink3);font-size:18px}
+.x:hover{background:var(--sky);color:var(--ink)}
+.best{display:flex;justify-content:space-between;align-items:center;gap:16px;background:var(--sky);border-radius:14px;padding:16px 18px;flex-wrap:wrap}
+.best b{display:block;font-weight:600}
+.best .save{color:var(--pink);font-weight:700;font-size:14.5px}
+.best .tot{font-size:clamp(28px,3.6vw,40px);font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.ks{margin:18px 0 6px}
+.ks>b{display:block;font-size:14px;font-weight:600;margin-bottom:8px}
+.krow{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.k{border:1px solid var(--line);border-radius:12px;padding:9px 8px;text-align:left;transition:border-color .2s,background-color .2s;position:relative}
+.k:hover{border-color:var(--ink3)}
+.k.on{border:2px solid var(--blue);padding:8px 7px;background:var(--sky)}
+.k small{display:block;font-size:12px;color:var(--ink3)}
+.k strong{display:block;font-size:15px;font-weight:700;font-variant-numeric:tabular-nums;margin-top:1px}
+.k i{position:absolute;top:-9px;right:6px;font-style:normal;font-size:10.5px;font-weight:700;background:var(--pink);color:#fff;border-radius:999px;padding:1px 7px}
+.k:disabled{opacity:.4;cursor:default}
+.tip{font-size:14px;background:#FFF7E8;border:1px solid #F6E2BA;border-radius:12px;padding:10px 13px;margin:12px 0 4px;color:#5B4A25}
+.tbl{width:100%;border-collapse:collapse;margin-top:14px;font-size:14px}
+.tbl th{font-size:12.5px;color:var(--ink3);font-weight:500;text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}
+.tbl td{padding:10px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl td.n,.tbl th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tbl tr.use td:first-child b{color:var(--blue)}
+.tbl .it{display:block;font-size:12.5px;color:var(--ink3)}
+.go{font-size:13px;font-weight:600;color:var(--blue);text-decoration:underline;text-underline-offset:2px}
+.lempty{text-align:center;color:var(--ink3);padding:30px 8px}
+
+footer{padding:26px 0 40px;color:var(--ink3);font-size:13.5px;border-top:1px solid var(--line)}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+/* modal perguntas */
+.ov{position:fixed;inset:0;background:rgba(15,27,61,.45);z-index:50;display:grid;place-items:center;padding:16px;opacity:0;pointer-events:none;transition:opacity .3s}
+.ov.on{opacity:1;pointer-events:auto}
+.modal{background:#fff;border-radius:22px;width:min(640px,100%);padding:30px 34px 26px;box-shadow:0 30px 70px -30px rgba(0,0,0,.5);transform:translateY(14px) scale(.98);transition:transform .4s var(--ease);max-height:calc(100dvh - 32px);overflow:auto}
+.ov.on .modal{transform:none}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:22px}
+.steps i{height:5px;border-radius:3px;background:var(--sky2);transition:background-color .3s}
+.steps i.on{background:var(--blue)}
+.modal h2{font-size:28px;font-weight:800;letter-spacing:-.02em;line-height:1.15}
+.modal .lead{color:var(--ink2);margin:4px 0 18px}
+.q{margin-bottom:16px}
+.q>b{display:block;font-weight:600;font-size:15px;margin-bottom:8px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:9px}
+.opt{border:1px solid var(--line);border-radius:12px;padding:13px 14px;text-align:left;font-weight:500;transition:border-color .2s,background-color .2s}
+.opt:hover{border-color:#9DB2EA}
+.opt.on{border:2px solid var(--blue);padding:12px 13px;background:var(--sky)}
+.mfoot{display:flex;justify-content:space-between;gap:10px;margin-top:22px}
+
+/* painel admin */
+.adm{position:fixed;inset:0;z-index:55;background:#F4F7FD;transform:translateY(100%);transition:transform .5s var(--ease);overflow:auto;visibility:hidden}
+.adm.on{transform:none;visibility:visible}
+.adm header{background:var(--ink);color:#fff;position:sticky;top:0;z-index:2}
+.adm header .wrap{display:flex;align-items:center;gap:14px;height:62px}
+.adm header b{font-weight:700}
+.adm header span{font-size:13px;color:#AEB8D6}
+.adm header button{margin-left:auto;color:#fff;border:1px solid #3A4670;border-radius:10px;padding:7px 14px;font-size:14px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:24px 0 18px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px}
+.kpi small{color:var(--ink3);font-size:13px}
+.kpi strong{display:block;font-size:30px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.kpi em{font-style:normal;font-size:12.5px;color:var(--green);font-weight:600}
+.agrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:40px}
+.box{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px}
+.box h3{font-size:16px;font-weight:700;margin-bottom:4px}
+.box>p{font-size:13.5px;color:var(--ink3);margin-bottom:14px}
+.hb{display:grid;grid-template-columns:150px 1fr 44px;gap:10px;align-items:center;font-size:14px;margin:8px 0}
+.hb .t{height:12px;border-radius:6px;background:var(--sky);overflow:hidden}
+.hb .t i{display:block;height:100%;background:var(--blue);border-radius:6px;transition:width .5s var(--ease)}
+.hb span:last-child{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+textarea.csv{width:100%;min-height:130px;border:1px solid var(--line);border-radius:12px;padding:12px;font-family:ui-monospace,Menlo,monospace;font-size:13px;resize:vertical;background:#FBFCFF}
+.feed{font-size:13.5px;max-height:220px;overflow:auto}
+.feed div{padding:8px 0;border-bottom:1px solid var(--line);display:flex;gap:10px;justify-content:space-between}
+.feed span{color:var(--ink3);white-space:nowrap}
+.ok{color:var(--green);font-size:13.5px;font-weight:600;margin-top:8px;min-height:20px}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;font-size:14.5px;z-index:70;opacity:0;transition:opacity .3s,transform .35s var(--ease);pointer-events:none;max-width:calc(100% - 32px);text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.dock{display:none}
+
+@media (max-width:920px){
+  nav.nv .hide-m{display:none}
+  .cat-grid{grid-template-columns:1fr}
+  .detail{position:static}
+  .seo,.lgrid{grid-template-columns:1fr}
+  .kpis{grid-template-columns:repeat(2,1fr)}
+  .agrid{grid-template-columns:1fr}
+}
+@media (max-width:600px){
+  .wrap{padding:0 16px}
+  .bar{height:60px;gap:14px}
+  nav.nv{gap:16px;font-size:14.5px}
+  .grid{grid-template-columns:repeat(2,1fr);gap:10px}
+  .cats{flex-wrap:nowrap;overflow-x:auto;margin:16px -16px 0;padding:0 16px 4px;scrollbar-width:none}
+  .cat{white-space:nowrap}
+  .dtop{grid-template-columns:96px 1fr;gap:12px;padding:14px}
+  .dtop h3{font-size:22px}
+  .offer{grid-template-columns:1fr auto;gap:6px 12px}
+  .offer .track{grid-column:1/-1;grid-row:2}
+  .krow{grid-template-columns:repeat(3,1fr)}
+  .modal{padding:24px 20px 20px}
+  .modal h2{font-size:23px}
+  .li{grid-template-columns:40px 1fr auto;gap:10px}
+  .li .x{grid-column:3;grid-row:1}
+  .li .qty{grid-column:2;justify-self:start}
+  .panel{padding:18px 16px}
+  .hb{grid-template-columns:110px 1fr 36px}
+  .dock{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.95);backdrop-filter:blur(10px);border-top:1px solid var(--line);gap:10px;align-items:center}
+  .dock div{flex:1;font-size:13px;color:var(--ink2);line-height:1.25}
+  .dock div b{display:block;font-size:17px;color:var(--ink)}
+  body{padding-bottom:72px}
+  .toast{bottom:88px}
+  .logo{font-size:18px}
+  .logo svg{width:24px;height:26px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="strip">Protótipo funcional feito por Everton Ferreira para a proposta. Lojas, preços e listas de semestre são exemplos.</div>
+<header class="top" id="hdr">
+  <div class="wrap bar">
+    <a class="logo" href="#"><svg viewBox="0 0 28 30" aria-hidden="true"><path d="M14 4.5C11.5 2 6.3 1.4 3.8 4.6 1.3 7.8 2.6 12.6 4 15.6c1.3 2.9 1.4 6.6 2.4 10 .7 2.4 3.4 2.6 3.9-.1.6-3 1.1-6.6 3.7-6.6s3.1 3.6 3.7 6.6c.5 2.7 3.2 2.5 3.9.1 1-3.4 1.1-7.1 2.4-10 1.4-3 2.7-7.8.2-11C21.7 1.4 16.5 2 14 4.5z" fill="#fff"/><path d="M14 4.5c1.6 1.4 3.4 2.2 5.6 2.4" stroke="#E0335C" stroke-width="2" fill="none" stroke-linecap="round"/></svg>OdontoCompara</a>
+    <nav class="nv">
+      <a href="#catalogo" class="hide-m">Produtos</a>
+      <a href="#lista"><span class="hide-m">Minha&nbsp;</span>lista <span class="pill" id="cnt">0</span></a>
+      <button id="openAdm">Painel</button>
+      <button id="redo" class="hide-m">Refazer perguntas</button>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <h1 id="h1">Seu material da faculdade e do consultório, pelo menor preço</h1>
+    <div class="ans" id="ans"></div>
+    <form class="search" id="sform" role="search"><input id="q" type="search" placeholder="O que você precisa? Ex.: luva, resina, lima" aria-label="Buscar produto"><button>Buscar</button></form>
+    <div class="cats" id="cats"></div>
+  </div>
+</section>
+
+<main class="wrap" id="catalogo">
+  <div class="cat-grid">
+    <div>
+      <div class="lhead"><h2 id="count">Produtos</h2><button class="btn out" id="addSem" hidden>Pôr a lista do semestre na minha lista</button></div>
+      <div class="grid" id="grid"></div>
+    </div>
+    <aside class="detail" id="detail" aria-live="polite"></aside>
+  </div>
+
+  <section class="seo" id="seo">
+    <div>
+      <h2>Cada lista de semestre também é uma página no Google</h2>
+      <p>Todo semestre, milhares de estudantes pesquisam a lista de materiais. Cada lista do painel vira uma página pública com o total mais barato já calculado, e o preço aparece direto no resultado da busca.</p>
+    </div>
+    <div class="serp" id="serp"></div>
+  </section>
+</main>
+
+<section class="listband" id="lista">
+  <div class="wrap">
+    <h2 id="lh">Monte sua lista e veja onde comprar</h2>
+    <p class="sub">A gente soma o preço e o frete em cada loja e testa todas as combinações. Você escolhe quantas entregas quer receber e vê quanto isso custa.</p>
+    <div class="lgrid">
+      <div class="panel"><h3>O que você vai comprar</h3><div id="items"></div></div>
+      <div class="panel"><h3>Onde comprar</h3><div id="plan"></div></div>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap"><span>Protótipo para a proposta no 99Freelas. Na versão final: Next.js, PostgreSQL e login por e-mail ou Google.</span><span>Everton Ferreira, <a href="https://github.com/he445" target="_blank" rel="noopener">github.com/he445</a></span></div></footer>
+
+<div class="dock"><div>Sua lista<b id="dockTot">R$ 0,00</b></div><a class="btn pink" href="#lista">Ver onde comprar</a></div>
+
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="mt"><div class="modal" id="modal"></div></div>
+
+<div class="adm" id="adm" aria-hidden="true">
+  <header><div class="wrap"><b>Painel do OdontoCompara</b><span>Visão do administrador</span><button id="closeAdm">Voltar ao site</button></div></header>
+  <div class="wrap">
+    <div class="kpis" id="kpis"></div>
+    <div class="agrid">
+      <div class="box"><h3>Cliques nos links de afiliado, por loja</h3><p>Cada clique em "Comprar" passa por um redirecionamento próprio. É assim que você sabe o que gera receita.</p><div id="byStore"></div></div>
+      <div class="box"><h3>Produtos que mais levam para as lojas</h3><p>Ajuda a decidir o que destacar e com quem negociar comissão.</p><div id="byProd"></div></div>
+      <div class="box"><h3>Atualizar preços por CSV</h3><p>Cole uma planilha no formato produto;loja;preço. Os preços do site mudam na hora.</p>
+        <textarea class="csv" id="csv" spellcheck="false">produto;loja;preco
+Resina composta;Sorriso Suprimentos;69,90
+Luva de procedimento nitrílica;MegaDental;27,50
+Micromotor com contra-ângulo;Clinidente;959,00</textarea>
+        <div style="display:flex;gap:10px;margin-top:10px;align-items:center;flex-wrap:wrap"><button class="btn blue" id="applyCsv">Importar preços</button><span class="ok" id="csvOk"></span></div></div>
+      <div class="box"><h3>Últimas buscas e cliques</h3><p>O que os visitantes estão procurando agora.</p><div class="feed" id="feed"></div></div>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* ================= dados ================= */
+const STORES=[
+ {id:"os",name:"OdontoShop",rate:4.5,days:4,free:199,fee:19.9},
+ {id:"md",name:"MegaDental",rate:4.3,days:5,free:349,fee:14.9},
+ {id:"cd",name:"Clinidente",rate:4.6,days:3,free:249,fee:17.9},
+ {id:"ss",name:"Sorriso Suprimentos",rate:4.8,days:1,free:499,fee:29.9},
+ {id:"dm",name:"DentalMais",rate:4.7,days:2,free:299,fee:22.9}];
+const SID=Object.fromEntries(STORES.map(s=>[s.id,s]));
+const CATS=["Biossegurança","Escultura e laboratório","Restauração","Instrumentais","Equipamentos","Endodontia","Anestesia","Cirurgia","Prótese e moldagem"];
+const P=[
+ {id:"luva",sh:"Luva",n:"Luva de procedimento nitrílica",u:"Caixa com 100",c:"Biossegurança",d:"Protege você e o paciente em todo atendimento.",sem:"Usada em todos os semestres",ic:["box","#4C74E8","#7FA0F5"],v:{label:"Tamanho",key:"luva",opts:["PP","P","M","G"]},p:{os:29.39,md:30.57,cd:33.9}},
+ {id:"masc",sh:"Máscara",n:"Máscara tripla",u:"Caixa com 50",c:"Biossegurança",d:"Máscara descartável de três camadas para atendimento.",sem:"Usada em todos os semestres",ic:["mask","#8CCBEF","#BFE4F7"],p:{os:13.9,md:12.7,cd:14.2,ss:15.5,dm:13.4}},
+ {id:"gorro",sh:"Gorro",n:"Gorro descartável",u:"Pacote com 100",c:"Biossegurança",d:"Cobre o cabelo durante o atendimento.",sem:"Usado em todos os semestres",ic:["bag","#8EA8F0","#C5D3FA"],p:{md:16.01,cd:18.9,ss:21.3,dm:17.8}},
+ {id:"ocul",sh:"Óculos",n:"Óculos de proteção",u:"Unidade",c:"Biossegurança",d:"Protege os olhos contra respingos e partículas.",sem:"Usado em todos os semestres",ic:["goggles","#77A7DD","#B9D6F3"],p:{os:19.32,md:22.4,cd:21.0,dm:24.9}},
+ {id:"man",sh:"Manequim",n:"Manequim com dentes",u:"Unidade",c:"Escultura e laboratório",d:"Arcada para treinar procedimentos antes da clínica.",sem:"Costuma aparecer na lista do 2º ao 5º semestre",ic:["teeth","#F08CA0","#FFFFFF"],p:{os:349,md:338.59,ss:372,dm:359.9}},
+ {id:"res",sh:"Resina",n:"Resina composta",u:"Seringa 4 g",c:"Restauração",d:"Material da cor do dente para fazer restaurações.",sem:"Costuma aparecer na lista do 3º ao 10º semestre",ic:["syringe","#E8D6A8","#6B7A99"],v:{label:"Cor",key:"resina",opts:["A1","A2","A3","B1"]},p:{cd:72.82,ss:85.59,md:88.37,dm:100.05,os:102.57}},
+ {id:"ades",sh:"Adesivo",n:"Adesivo universal",u:"Frasco 5 ml",c:"Restauração",d:"Faz a resina grudar no dente.",sem:"Costuma aparecer na lista do 3º ao 10º semestre",ic:["bottle","#3F6FE0","#2D3550"],p:{cd:122,md:129.9,ss:131.5,dm:126.4}},
+ {id:"acid",sh:"Ácido fosfórico",n:"Ácido fosfórico 37%",u:"3 seringas de 2,5 g",c:"Restauração",d:"Prepara a superfície do dente antes do adesivo.",sem:"Costuma aparecer na lista do 3º ao 10º semestre",ic:["syringe","#4DB3EA","#6B7A99"],p:{os:18.42,md:19.9,cd:21.3,ss:22.1}},
+ {id:"iono",sh:"Ionômero",n:"Ionômero de vidro",u:"Kit pó + líquido",c:"Restauração",d:"Material de restauração que libera flúor.",sem:"Costuma aparecer na lista do 4º ao 8º semestre",ic:["box","#E8607A","#F49AAB"],p:{os:79.9,md:75.3,cd:81.2,dm:77.6,ss:84}},
+ {id:"broc",sh:"Brocas",n:"Kit de brocas",u:"10 unidades",c:"Instrumentais",d:"Pontas para desgaste e preparo do dente.",sem:"Costuma aparecer na lista do 4º semestre em diante",ic:["burs","#C9A44A","#2D3550"],p:{md:89.9,dm:79.5,ss:84.9,cd:92}},
+ {id:"cane",sh:"Caneta de alta rotação",n:"Caneta de alta rotação",u:"Unidade",c:"Equipamentos",d:"Motor de alta velocidade para preparos.",sem:"Pedida a partir do 4º semestre",ic:["hand","#C9D3E6","#8D99B5"],p:{md:689,dm:649.9,ss:672,cd:699}},
+ {id:"micr",sh:"Micromotor",n:"Micromotor com contra-ângulo",u:"Kit",c:"Equipamentos",d:"Baixa rotação, para acabamento e profilaxia.",sem:"Pedido a partir do 4º semestre",ic:["hand","#B9C5DD","#7D89A6"],p:{md:1049,dm:989,ss:1012,cd:1069}},
+ {id:"lima",sh:"Lima K",n:"Lima endodôntica K",u:"Caixa com 6",c:"Endodontia",d:"Instrumento para limpar os canais do dente.",sem:"Costuma aparecer na lista do 6º semestre",ic:["file","#E0B84C","#8D99B5"],p:{os:42.9,md:39.8,cd:44.5,dm:41.2}},
+ {id:"anes",sh:"Anestésico",n:"Anestésico com vasoconstritor",u:"Caixa com 50 tubetes",c:"Anestesia",d:"Venda permitida apenas para profissionais e estudantes com comprovação.",sem:"Costuma aparecer na lista do 5º semestre",ic:["box","#6FC1A5","#A6DCC9"],p:{md:139.9,cd:134.5,ss:142,dm:136.8}},
+ {id:"sut",sh:"Fio de sutura",n:"Fio de sutura de seda 4-0",u:"Caixa com 24",c:"Cirurgia",d:"Fio para fechar pequenas incisões.",sem:"Costuma aparecer na lista do 6º semestre",ic:["box","#9B86E3","#C4B7F2"],p:{md:98.5,cd:94.9,dm:96.0}},
+ {id:"alg",sh:"Alginato",n:"Alginato para moldagem",u:"Pacote 410 g",c:"Prótese e moldagem",d:"Pó que vira massa para copiar a arcada.",sem:"Costuma aparecer na lista do 3º semestre",ic:["bag","#F2A36B","#F8CBA8"],p:{os:32.9,md:29.9,cd:31.5,ss:34.0,dm:30.4}}];
+const PID=Object.fromEntries(P.map(p=>[p.id,p]));
+const SEM4=["luva","masc","gorro","ocul","man","res","ades","acid","iono","broc","cane","micr"];
+
+/* ================= ilustrações ================= */
+function art(kind,a,b){const sh=`<ellipse cx="60" cy="104" rx="34" ry="5" fill="#1847C9" opacity=".09"/>`;
+ const g=`<defs><linearGradient id="g${kind}${a.slice(1)}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${b}"/><stop offset="1" stop-color="${a}"/></linearGradient></defs>`,F=`url(#g${kind}${a.slice(1)})`;
+ const K={
+  box:`<path d="M30 46 60 36 90 46 90 92 60 100 30 92Z" fill="${F}"/><path d="M30 46 60 56 90 46 60 36Z" fill="${b}"/><path d="M60 56V100" stroke="#fff" stroke-opacity=".35"/><rect x="36" y="62" width="20" height="10" rx="2" fill="#fff" opacity=".9"/><rect x="38" y="66" width="12" height="2" fill="${a}"/>`,
+  mask:`<path d="M24 52c8-6 20-8 36-8s28 2 36 8l-4 22c-6 10-18 14-32 14S34 84 28 74Z" fill="${F}"/><path d="M30 60h60M30 68h60" stroke="#fff" stroke-opacity=".7" stroke-width="2"/><path d="M24 52c-10 0-12 18 2 22M96 52c10 0 12 18-2 22" stroke="#8D99B5" stroke-width="2.5" fill="none"/>`,
+  bag:`<path d="M36 34h48l6 64H30Z" fill="${F}"/><path d="M36 34h48v8H36Z" fill="${a}"/><circle cx="60" cy="66" r="11" fill="#fff" opacity=".9"/><path d="M60 59v14M53 66h14" stroke="${a}" stroke-width="3" stroke-linecap="round"/>`,
+  goggles:`<path d="M22 50h76v18c0 12-10 20-20 20-8 0-12-6-18-6s-10 6-18 6c-10 0-20-8-20-20Z" fill="${F}" stroke="#7D89A6" stroke-width="3"/><path d="M30 56c6-2 14-2 20 0" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".8"/><path d="M22 54c-6 2-8 10-6 16M98 54c6 2 8 10 6 16" stroke="#7D89A6" stroke-width="3" fill="none"/>`,
+  teeth:`<path d="M24 44c4 26 18 42 36 42s32-16 36-42" stroke="${a}" stroke-width="12" fill="none" stroke-linecap="round"/>${Array.from({length:9},(_,i)=>{const t=i/8,x=26+t*68,y=48+Math.sin(t*Math.PI)*32;return`<circle cx="${x}" cy="${y}" r="6.2" fill="#fff" stroke="#E7D9C9"/>`}).join("")}`,
+  syringe:`<g transform="rotate(-38 60 62)"><rect x="52" y="20" width="16" height="62" rx="4" fill="#F4F6FB" stroke="#B9C2D8"/><rect x="54" y="38" width="12" height="40" rx="2" fill="${a}"/><rect x="48" y="14" width="24" height="8" rx="3" fill="${b}"/><path d="M55 82h10l-3 16h-4Z" fill="${b}"/></g>`,
+  bottle:`<rect x="44" y="26" width="32" height="14" rx="3" fill="${b}"/><path d="M38 44c0-4 4-6 8-6h28c4 0 8 2 8 6v46c0 5-4 8-8 8H46c-4 0-8-3-8-8Z" fill="${F}"/><rect x="44" y="58" width="32" height="18" rx="3" fill="#fff"/><path d="M50 66h20" stroke="${a}" stroke-width="3"/>`,
+  burs:`<rect x="26" y="78" width="68" height="14" rx="3" fill="${b}"/>${[0,1,2,3,4,5].map(i=>`<rect x="${34+i*10}" y="${40+(i%2)*6}" width="3" height="${38-(i%2)*6}" fill="#B9C2D8"/><circle cx="${35.5+i*10}" cy="${40+(i%2)*6}" r="3.5" fill="${a}"/>`).join("")}`,
+  hand:`<g transform="rotate(-30 60 60)"><rect x="54" y="18" width="13" height="72" rx="6" fill="${F}"/><rect x="51" y="14" width="19" height="12" rx="5" fill="${b}"/><rect x="56" y="88" width="9" height="10" rx="2" fill="${b}"/></g>`,
+  file:`<g transform="rotate(-35 60 60)"><rect x="52" y="18" width="16" height="22" rx="4" fill="${a}"/><path d="M58 40h4l-1 56h-2Z" fill="${b}"/><path d="M57 50l6 3M57 58l6 3M57 66l6 3M57 74l6 3" stroke="#fff" stroke-width="1.2"/></g>`};
+ return `<svg viewBox="0 0 120 120" aria-hidden="true">${g}${sh}${K[kind]}</svg>`}
+const pic=p=>art(...p.ic);
+
+/* ================= estado ================= */
+const S={prof:"Estudante",sem:"4º semestre",type:"Faculdade",spec:{luva:"M",resina:"A2"},prio:"Pagar menos",cat:"sem",q:"",sel:"res",list:{},maxK:null,
+ clicks:[],searches:[]};
+try{const s=JSON.parse(localStorage.getItem("oc-state")||"null");if(s){Object.assign(S,{list:s.list||{},prof:s.prof||S.prof,sem:s.sem||S.sem,spec:s.spec||S.spec,prio:s.prio||S.prio})}}catch(e){}
+const save=()=>{try{localStorage.setItem("oc-state",JSON.stringify({list:S.list,prof:S.prof,sem:S.sem,spec:S.spec,prio:S.prio}))}catch(e){}};
+const brl=v=>v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+const $=s=>document.querySelector(s);
+function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("on"),2600)}
+const offers=p=>Object.entries(p.p).map(([s,v])=>({s:SID[s],v})).sort((a,b)=>a.v-b.v);
+function pickFor(p){const o=offers(p);
+ if(S.prio==="Receber rápido")return[...o].sort((a,b)=>a.s.days-b.s.days||a.v-b.v)[0];
+ if(S.prio==="Loja bem avaliada")return[...o].sort((a,b)=>b.s.rate-a.s.rate||a.v-b.v)[0];return o[0]}
+
+/* ================= perguntas iniciais ================= */
+const Q=[
+ {t:"Quem é você?",l:"Assim a gente mostra o que faz sentido para o seu momento.",qs:[{k:"prof",b:"Seu perfil",o:["Estudante","Dentista","Clínica"]}]},
+ {t:"Em que semestre você está?",l:"Mostramos primeiro o que costuma estar na sua lista.",qs:[{k:"sem",b:"Semestre",o:["1º semestre","2º semestre","3º semestre","4º semestre","5º semestre","6º semestre","7º semestre","8º semestre"]}],skip:()=>S.prof!=="Estudante"},
+ {t:"O que você procura agora?",l:"Dá para mudar quando quiser.",qs:[{k:"type",b:"Tipo de produto",o:["Faculdade","Consultório","Os dois"]}]},
+ {t:"Quais especificações você usa?",l:"Já deixamos marcado nos produtos. Dá para mudar depois.",qs:[{k:"spec.luva",b:"Tamanho da luva",o:["PP","P","M","G"]},{k:"spec.resina",b:"Cor de resina mais usada",o:["A1","A2","A3","B1"]},{k:"prio",b:"O que é mais importante para você?",o:["Pagar menos","Receber rápido","Loja bem avaliada"]}]}];
+let step=0;
+const getK=k=>k.startsWith("spec.")?S.spec[k.slice(5)]:S[k];
+const setK=(k,v)=>{if(k.startsWith("spec."))S.spec[k.slice(5)]=v;else S[k]=v};
+function paintQ(){const q=Q[step];
+ $("#modal").innerHTML=`<div class="steps">${Q.map((_,i)=>`<i class="${i<=step?"on":""}"></i>`).join("")}</div><h2 id="mt">${q.t}</h2><p class="lead">${q.l}</p>
+  ${q.qs.map(x=>`<div class="q"><b>${x.b}</b><div class="opts">${x.o.map(o=>`<button class="opt${getK(x.k)===o?" on":""}" data-k="${x.k}" data-v="${o}">${o}</button>`).join("")}</div></div>`).join("")}
+  <div class="mfoot"><button class="btn out" id="qb">${step?"Voltar":"Pular"}</button><button class="btn blue" id="qn">${step===Q.length-1?"Ver meus materiais":"Continuar"}</button></div>`;
+ $("#modal").querySelectorAll(".opt").forEach(b=>b.onclick=()=>{setK(b.dataset.k,b.dataset.v);paintQ()});
+ $("#qb").onclick=()=>{if(!step){closeQ();return}step--;if(Q[step].skip&&Q[step].skip())step--;paintQ()};
+ $("#qn").onclick=()=>{if(step===Q.length-1){closeQ();return}step++;if(Q[step].skip&&Q[step].skip())step++;paintQ()}}
+function openQ(){step=0;paintQ();$("#ov").classList.add("on")}
+function closeQ(){$("#ov").classList.remove("on");save();S.cat=S.prof==="Estudante"&&S.sem==="4º semestre"?"sem":"all";paintAll()}
+$("#redo").onclick=openQ;
+
+/* ================= catálogo ================= */
+function paintHero(){const st=S.prof==="Estudante",s4=st&&S.sem==="4º semestre";
+ $("#h1").textContent=st?`Material do ${S.sem}, pelo menor preço`:"Seu material do consultório, pelo menor preço";
+ $("#ans").innerHTML=[S.prof,st?S.sem:null,"Luva "+S.spec.luva,"Resina "+S.spec.resina,"Prioridade: "+S.prio].filter(Boolean).map(t=>`<span>${t}</span>`).join("")+`<button id="chg">Mudar respostas</button>`;
+ $("#chg").onclick=openQ;
+ const cats=[...(s4?[["sem","Do 4º semestre"]]:[]),["all","Todos"],...CATS.map(c=>[c,c])];
+ if(!s4&&S.cat==="sem")S.cat="all";
+ $("#cats").innerHTML=cats.map(([k,l])=>`<button class="cat${S.cat===k?" on":""}" data-k="${k}">${l}</button>`).join("");
+ $("#cats").querySelectorAll(".cat").forEach(b=>b.onclick=()=>{S.cat=b.dataset.k;S.q="";$("#q").value="";paintHero();paintGrid()})}
+const norm=t=>t.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
+function visible(){let L=P;if(S.cat==="sem")L=P.filter(p=>SEM4.includes(p.id));else if(S.cat!=="all")L=P.filter(p=>p.c===S.cat);
+ if(S.q){const q=norm(S.q);L=P.filter(p=>norm(p.n+" "+p.c+" "+p.d).includes(q))}return L}
+function paintGrid(){const L=visible();
+ $("#count").textContent=`${L.length} produto${L.length===1?"":"s"}`;
+ $("#addSem").hidden=S.cat!=="sem";
+ $("#grid").innerHTML=L.length?L.map(p=>{const b=pickFor(p);return`<button class="card${S.sel===p.id?" on":""}" data-id="${p.id}"><div class="img">${pic(p)}</div><b>${p.n}</b><small>${p.u}</small>
+   <div class="pr">${brl(b.v)}</div>${S.list[p.id]?`<div class="inl">✓ na sua lista</div>`:`<div class="from">menor preço em ${Object.keys(p.p).length} lojas</div>`}</button>`}).join("")
+  :`<div class="empty">Nada encontrado para “${S.q}”. Tente “luva”, “resina” ou “lima”.</div>`;
+ $("#grid").querySelectorAll(".card").forEach(c=>c.onclick=()=>{S.sel=c.dataset.id;paintGrid();paintDetail();if(innerWidth<920)$("#detail").scrollIntoView({behavior:"smooth",block:"start"})})}
+function paintDetail(){const p=PID[S.sel],o=offers(p),max=o[o.length-1].v,b=pickFor(p),q=S.list[p.id]||1;
+ const reason=S.prio==="Receber rápido"?`porque chega em ${b.s.days} dia${b.s.days>1?"s":""}`:S.prio==="Loja bem avaliada"?`porque tem nota ${String(b.s.rate).replace(".",",")}`:`porque é a mais barata (${brl(b.v)})`;
+ $("#detail").innerHTML=`<div class="dtop"><div class="img">${pic(p)}</div><div><div class="c">${p.c}</div><h3>${p.n}</h3><p>${p.d}</p><small>${p.u}. ${p.sem}</small></div></div>
+  <div class="dbody">${p.v?`<label class="var">${p.v.label} <select id="vsel">${p.v.opts.map(x=>`<option${S.spec[p.v.key]===x?" selected":""}>${x}</option>`).join("")}</select></label>`:""}
+  <div class="why">Para você: <b>${b.s.name}</b>, ${reason}.</div>
+  ${o.map((x,i)=>`<div class="offer"><div><b>${x.s.name}</b><small>★ ${String(x.s.rate).replace(".",",")}, chega em ${x.s.days} dia${x.s.days>1?"s":""}</small></div>
+    <div class="track"><i class="${x.s.id===b.s.id?"best":""}" style="width:${Math.max(18,x.v/max*100)}%;animation-delay:${i*60}ms"></i>${i===0?`<em>Mais barato</em>`:""}</div>
+    <div class="p"><b>${brl(x.v)}</b><small>frete grátis acima de ${brl(x.s.free).replace(",00","")}</small></div></div>`).join("")}</div>
+  <div class="dfoot"><div class="qty"><button id="qm" aria-label="Menos">−</button><span id="qv">${q}</span><button id="qp" aria-label="Mais">+</button></div>
+   <button class="btn blue" id="addOne">${S.list[p.id]?"Atualizar na lista":"Pôr na minha lista"}</button>
+   <button class="btn out" id="buy" style="padding:11px 16px;font-size:15px">Comprar na ${b.s.name}</button></div>`;
+ let n=q;$("#qm").onclick=()=>{n=Math.max(1,n-1);$("#qv").textContent=n};$("#qp").onclick=()=>{n++;$("#qv").textContent=n};
+ if(p.v)$("#vsel").onchange=e=>{S.spec[p.v.key]=e.target.value;save();paintHero()};
+ $("#addOne").onclick=()=>{const was=!!S.list[p.id];S.list[p.id]=n;save();bump();paintGrid();paintDetail();paintList();toast(was?"Quantidade atualizada na sua lista":`${p.n} foi para a sua lista`)};
+ $("#buy").onclick=()=>affiliate(p,b.s)}
+$("#addSem").onclick=()=>{SEM4.forEach(id=>{if(!S.list[id])S.list[id]=1});save();bump();paintGrid();paintDetail();paintList();toast("Os 12 itens do 4º semestre foram para a sua lista");setTimeout(()=>$("#lista").scrollIntoView({behavior:"smooth"}),500)};
+$("#sform").onsubmit=e=>{e.preventDefault();S.q=$("#q").value.trim();if(S.q){S.searches.unshift({t:S.q,at:new Date()});S.cat="all";paintHero()}paintGrid();if(S.q)$("#catalogo").scrollIntoView({behavior:"smooth"})};
+function bump(){const c=$("#cnt");c.textContent=Object.keys(S.list).length;c.classList.remove("bump");void c.offsetWidth;c.classList.add("bump")}
+function affiliate(p,s){S.clicks.unshift({p:p.id,s:s.id,at:new Date()});toast(`Você iria para a ${s.name} pelo link de afiliado. Clique registrado no Painel.`)}
+
+/* ================= otimização da lista ================= */
+function optimize(){
+ const ids=Object.keys(S.list);if(!ids.length)return null;
+ const res={};
+ for(let mask=1;mask<32;mask++){
+  const sub=STORES.filter((_,i)=>mask&(1<<i));
+  if(!ids.every(id=>sub.some(s=>PID[id].p[s.id]!=null)))continue;
+  // começa pelo mais barato dentro do grupo, depois melhora movendo itens
+  const asg={};ids.forEach(id=>{let best=null;sub.forEach(s=>{const v=PID[id].p[s.id];if(v!=null&&(best===null||v<PID[id].p[best]))best=s.id});asg[id]=best});
+  const cost=a=>{const sums={};ids.forEach(id=>{sums[a[id]]=(sums[a[id]]||0)+PID[id].p[a[id]]*S.list[id]});let t=0,ship={};
+   Object.entries(sums).forEach(([s,v])=>{const f=v>=SID[s].free?0:SID[s].fee;ship[s]=f;t+=v+f});return{t,sums,ship}};
+  let cur=cost(asg),imp=true,guard=0;
+  while(imp&&guard++<50){imp=false;for(const id of ids)for(const s of sub){if(PID[id].p[s.id]==null||asg[id]===s.id)continue;const old=asg[id];asg[id]=s.id;const c=cost(asg);if(c.t<cur.t-.001){cur=c;imp=true}else asg[id]=old}}
+  const used=Object.keys(cur.sums).length;
+  if(!res[used]||cur.t<res[used].t)res[used]={...cur,asg:{...asg},k:used}}
+ const best={};let prev=null;
+ for(let k=1;k<=5;k++){let c=res[k]||null;if(prev&&(!c||prev.t<=c.t))c=prev;if(c)best[k]=c;prev=c}
+ const overall=best[5];
+ const avg=STORES.map(s=>ids.reduce((t,id)=>t+(PID[id].p[s.id]??Math.min(...Object.values(PID[id].p)))*S.list[id],0)).reduce((a,b)=>a+b,0)/STORES.length;
+ return{res:best,overall,avg}}
+function paintList(){
+ const ids=Object.keys(S.list);$("#cnt").textContent=ids.length;
+ $("#items").innerHTML=ids.length?ids.map(id=>{const p=PID[id];return`<div class="li"><div class="ic">${pic(p)}</div><div><b>${p.n}${p.v?` · ${S.spec[p.v.key]}`:""}</b><small>${p.u}</small></div>
+   <div class="qty"><button data-m="${id}" aria-label="Menos">−</button><span>${S.list[id]}</span><button data-p="${id}" aria-label="Mais">+</button></div><button class="x" data-x="${id}" aria-label="Remover">×</button></div>`}).join("")+`<div style="margin-top:14px"><button class="btn out" id="clr">Esvaziar lista</button></div>`
+  :`<div class="lempty">Sua lista está vazia.<br><button class="btn blue" style="margin-top:12px" id="fill">Pôr a lista do 4º semestre</button></div>`;
+ $("#items").querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{S.list[b.dataset.m]=Math.max(1,S.list[b.dataset.m]-1);save();paintList()});
+ $("#items").querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{S.list[b.dataset.p]++;save();paintList()});
+ $("#items").querySelectorAll("[data-x]").forEach(b=>b.onclick=()=>{delete S.list[b.dataset.x];save();paintList();paintGrid();paintDetail()});
+ const c=$("#clr");if(c)c.onclick=()=>{S.list={};S.maxK=null;save();paintList();paintGrid();paintDetail()};
+ const f=$("#fill");if(f)f.onclick=()=>$("#addSem").click();
+ const O=optimize();
+ if(!O){$("#plan").innerHTML=`<div class="lempty">Adicione produtos para ver o jeito mais barato de comprar.</div>`;$("#lh").textContent="Monte sua lista e veja onde comprar";$("#dockTot").textContent=brl(0);return}
+ const ks=[1,2,3,4,5].filter(k=>O.res[k]);
+ const k=S.maxK&&O.res[S.maxK]?S.maxK:O.overall.k,R=O.res[k];
+ const cheaper2=O.res[2]&&O.overall.k>2?O.res[2].t-O.overall.t:null;
+ $("#lh").textContent=`Sua lista sai ${brl(Math.max(0,O.avg-O.overall.t))} mais barata que a média das lojas`;
+ $("#dockTot").textContent=brl(R.t);
+ const used=Object.keys(R.sums);
+ $("#plan").innerHTML=`<div class="best"><div><b>${R.k===1?"Tudo numa loja só":`Dividir em ${R.k} lojas`}${R===O.overall||R.t===O.overall.t?" é o jeito mais barato":""}</b>
+   <span class="save">${R.t<=O.overall.t+.001?`Você economiza ${brl(Math.max(0,O.avg-R.t))}`:`${brl(R.t-O.overall.t)} a mais que o mais barato, com menos entregas`}</span></div><div class="tot">${brl(R.t)}</div></div>
+  <div class="ks"><b>Quantas entregas você quer receber?</b><div class="krow">${[1,2,3,4,5].map(n=>`<button class="k${n===k?" on":""}" data-k="${n}" ${O.res[n]?"":"disabled"}><small>${n===1?"1 loja":`até ${n} lojas`}</small><strong>${O.res[n]?brl(O.res[n].t).replace("R$","").trim():"—"}</strong>${O.res[n]===O.overall&&(n===1||O.res[n-1]!==O.overall)?"<i>menor</i>":""}</button>`).join("")}</div></div>
+  ${cheaper2!=null&&cheaper2<40&&k!==2?`<div class="tip">Com até 2 lojas você paga só ${brl(cheaper2)} a mais e recebe ${O.overall.k-2>1?`${O.overall.k-2} entregas a menos`:"uma entrega a menos"}. <button class="go" data-k="2">Ver essa opção</button></div>`:""}
+  <table class="tbl"><thead><tr><th>Loja</th><th class="n">Produtos</th><th class="n">Frete</th><th class="n">Total</th><th></th></tr></thead><tbody>
+  ${used.sort((a,b)=>R.sums[b]-R.sums[a]).map(s=>{const its=Object.keys(R.asg).filter(id=>R.asg[id]===s);return`<tr class="use"><td><b>${SID[s].name}</b><span class="it">${its.map(id=>PID[id].sh).join(", ")}</span></td>
+   <td class="n">${brl(R.sums[s])}</td><td class="n">${R.ship[s]?brl(R.ship[s]):"grátis"}</td><td class="n"><b>${brl(R.sums[s]+R.ship[s])}</b></td><td class="n"><button class="go" data-buy="${s}">Comprar</button></td></tr>`}).join("")}
+  </tbody></table>`;
+ $("#plan").querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{S.maxK=+b.dataset.k;paintList()});
+ $("#plan").querySelectorAll("[data-buy]").forEach(b=>b.onclick=()=>{const its=Object.keys(R.asg).filter(id=>R.asg[id]===b.dataset.buy);its.forEach(id=>S.clicks.unshift({p:id,s:b.dataset.buy,at:new Date()}));toast(`Você iria para a ${SID[b.dataset.buy].name} com ${its.length} ite${its.length>1?"ns":"m"} no carrinho. Cliques registrados no Painel.`)})}
+
+/* ================= Google ================= */
+function paintSerp(){const ids=SEM4,tot=(()=>{let t=0;ids.forEach(id=>t+=Math.min(...Object.values(PID[id].p)));return t})();
+ $("#serp").innerHTML=`<div class="q"><svg viewBox="0 0 24 24" fill="none" stroke="#9AA0A6" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>lista de materiais 4 semestre odontologia</div>
+  <div class="res"><div class="fav"><svg viewBox="0 0 28 30"><path d="M14 4.5C11.5 2 6.3 1.4 3.8 4.6 1.3 7.8 2.6 12.6 4 15.6c1.3 2.9 1.4 6.6 2.4 10 .7 2.4 3.4 2.6 3.9-.1.6-3 1.1-6.6 3.7-6.6s3.1 3.6 3.7 6.6c.5 2.7 3.2 2.5 3.9.1 1-3.4 1.1-7.1 2.4-10 1.4-3 2.7-7.8.2-11C21.7 1.4 16.5 2 14 4.5z" fill="#1847C9"/></svg></div>
+   <div><div class="site">OdontoCompara<small>odontocompara.com.br › lista › 4-semestre</small></div>
+   <h4>Lista de materiais do 4º semestre de Odontologia pelo menor preço</h4>
+   <p>Os ${ids.length} itens da lista do 4º semestre comparados em 5 lojas, com frete. Veja se compensa comprar tudo numa loja ou dividir o pedido.</p>
+   <div class="rich"><span>A partir de <b>${brl(tot)}</b></span><span>${ids.length} itens</span><span>5 lojas</span></div></div></div>`}
+
+/* ================= painel admin ================= */
+function seedMetrics(){const now=Date.now(),terms=["luva nitrílica","resina a2","lista 4 semestre","caneta alta rotação","micromotor","alginato","manequim odontologia","lima k"];
+ for(let i=0;i<8;i++)S.searches.push({t:terms[i],at:new Date(now-(i+1)*7*60000)});
+ const seeds=[["res","cd",64],["luva","os",58],["cane","dm",41],["micr","dm",36],["man","md",29],["iono","md",22],["ades","cd",19],["broc","dm",17],["masc","md",15],["alg","md",12],["acid","os",10]];
+ S.base=seeds}
+function paintAdm(){const bySt={},byPr={};
+ (S.base||[]).forEach(([p,s,n])=>{bySt[s]=(bySt[s]||0)+n;byPr[p]=(byPr[p]||0)+n});
+ S.clicks.forEach(c=>{bySt[c.s]=(bySt[c.s]||0)+1;byPr[c.p]=(byPr[c.p]||0)+1});
+ const totC=Object.values(bySt).reduce((a,b)=>a+b,0),ses=S.clicks.length;
+ $("#kpis").innerHTML=[["Visitas hoje","1.284","+12% que ontem"],["Buscas hoje",String(312+S.searches.length-8),"+8%"],["Cliques para lojas",String(totC),ses?`${ses} nesta sessão`:"+15%"],["Listas montadas","97","+21%"]].map(([a,b,c])=>`<div class="kpi"><small>${a}</small><strong>${b}</strong><em>${c}</em></div>`).join("");
+ const bars=(o,lab)=>{const e=Object.entries(o).sort((a,b)=>b[1]-a[1]).slice(0,6),m=e[0]?e[0][1]:1;return e.map(([k,v])=>`<div class="hb"><span>${lab(k)}</span><div class="t"><i style="width:${v/m*100}%"></i></div><span>${v}</span></div>`).join("")};
+ $("#byStore").innerHTML=bars(bySt,k=>SID[k].name);$("#byProd").innerHTML=bars(byPr,k=>PID[k].sh);
+ const ev=[...S.clicks.map(c=>({t:`Clique: ${PID[c.p].sh} → ${SID[c.s].name}`,at:c.at})),...S.searches.map(s=>({t:`Busca: “${s.t}”`,at:s.at}))].sort((a,b)=>b.at-a.at).slice(0,14);
+ const ago=d=>{const m=Math.round((Date.now()-d)/60000);return m<1?"agora":`há ${m} min`};
+ $("#feed").innerHTML=ev.map(e=>`<div>${e.t}<span>${ago(e.at)}</span></div>`).join("")}
+$("#openAdm").onclick=()=>{paintAdm();$("#adm").classList.add("on");$("#adm").setAttribute("aria-hidden","false");document.body.style.overflow="hidden"};
+$("#closeAdm").onclick=()=>{$("#adm").classList.remove("on");$("#adm").setAttribute("aria-hidden","true");document.body.style.overflow=""};
+$("#applyCsv").onclick=()=>{const rows=$("#csv").value.trim().split(/\n/).slice(1);let ok=0,bad=[];
+ rows.forEach(r=>{const[pn,sn,pv]=r.split(";").map(x=>x&&x.trim());const p=P.find(x=>norm(x.n)===norm(pn||"")),s=STORES.find(x=>norm(x.name)===norm(sn||"")),v=parseFloat((pv||"").replace(/\./g,"").replace(",","."));
+  if(p&&s&&v>0){p.p[s.id]=v;ok++}else if(r.trim())bad.push(pn||r)});
+ $("#csvOk").textContent=`${ok} preço${ok===1?"":"s"} atualizado${ok===1?"":"s"}${bad.length?`. Não reconheci: ${bad.join(", ")}`:". Volte ao site para ver a mudança."}`;
+ paintGrid();paintDetail();paintList();paintSerp()};
+
+/* ================= início ================= */
+function paintAll(){paintHero();paintGrid();paintDetail();paintList();paintSerp()}
+seedMetrics();paintAll();
+addEventListener("scroll",()=>$("#hdr").classList.toggle("sc",scrollY>10),{passive:true});
+if(!localStorage.getItem("oc-state"))setTimeout(openQ,500);
+addEventListener("keydown",e=>{if(e.key==="Escape"){if($("#ov").classList.contains("on"))closeQ();if($("#adm").classList.contains("on"))$("#closeAdm").click()}});
+</script>
+</body>
+</html>
