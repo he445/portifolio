@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cora Valadares | Demonstração de portfólio artístico</title>
+<meta name="description" content="Demonstração de portfólio para artista de teatro: atriz, diretora e técnica de espetáculos.">
+<meta name="theme-color" content="#121110">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Archivo:wdth,wght@62..125,300..700&display=swap" rel="stylesheet">
+<style>
+:root{--k:#121110;--k2:#1A1816;--k3:#24211E;--line:#2E2A26;--w:#F1E9DC;--dim:#A69E91;--dim2:#6F685E;
+  --amber:#F2A541;--rose:#EE6481;--blue:#7690FF;--tape:#E4D64B;--ease:cubic-bezier(.22,.7,.2,1);
+  --disp:"Gloock",Georgia,serif;--sans:"Archivo",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;background:var(--k)}
+body{background:var(--k);color:var(--w);font:400 16.5px/1.6 var(--sans);font-variation-settings:"wdth" 96;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--amber);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* aviso de demonstração */
+.demo{position:relative;z-index:60;background:var(--tape);color:#1A1806;font-size:13px;line-height:1.4;text-align:center;padding:8px 16px;font-weight:500}
+.demo b{font-weight:700}
+.badge{position:fixed;right:16px;bottom:16px;z-index:55;background:rgba(26,24,22,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:999px;padding:8px 14px 8px 10px;font-size:13px;color:var(--w);display:flex;align-items:center;gap:8px;max-width:calc(100% - 32px);transition:border-radius .3s}
+.badge i{width:9px;height:9px;border-radius:50%;background:var(--tape);flex:none;box-shadow:0 0 10px var(--tape)}
+.badge p{display:none;max-width:300px;color:var(--dim);font-size:13px}
+.badge.open{border-radius:16px;align-items:flex-start;flex-direction:column;padding:14px 16px}
+.badge.open p{display:block}
+.badge.open span{font-weight:600}
+
+/* terceiro sinal */
+.sinal{position:fixed;inset:0;z-index:80;background:#0B0A09;display:grid;place-items:center;transition:opacity .9s ease,visibility 0s .9s}
+.sinal.out{opacity:0;visibility:hidden}
+.sinal .b{text-align:center}
+.sinal .dots{display:flex;gap:18px;justify-content:center;margin-bottom:22px}
+.sinal .dots i{width:12px;height:12px;border-radius:50%;background:#2B2724;transition:background-color .25s,box-shadow .25s}
+.sinal .dots i.on{background:var(--amber);box-shadow:0 0 18px var(--amber)}
+.sinal p{font:400 clamp(26px,4vw,42px)/1.1 var(--disp);color:var(--w);min-height:1.2em}
+.sinal small{display:block;margin-top:10px;color:var(--dim2);font-size:13.5px}
+.sinal button{position:absolute;right:20px;bottom:20px;color:var(--dim);font-size:14px;border:1px solid var(--line);border-radius:999px;padding:8px 14px}
+
+/* navegação */
+nav.top{position:absolute;top:0;left:0;right:0;z-index:20;padding:18px 0}
+nav.top .wrap{display:flex;align-items:center;gap:24px}
+.mark{font:400 21px/1 var(--disp);text-decoration:none}
+nav.top .links{margin-left:auto;display:flex;gap:24px;font-size:14.5px;color:var(--dim)}
+nav.top .links a{text-decoration:none;transition:color .2s}
+nav.top .links a:hover{color:var(--w)}
+.cta-s{border:1px solid rgba(241,233,220,.3);border-radius:999px;padding:8px 16px;font-size:14px;text-decoration:none;transition:border-color .2s,background-color .2s}
+.cta-s:hover{border-color:var(--w)}
+.menu-b{display:none}
+
+/* palco / abertura */
+.stage{position:relative;min-height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;
+  --sx:62%;--sy:42%;
+  background:
+   radial-gradient(circle 460px at var(--sx) var(--sy),rgba(255,214,160,.16),transparent 70%),
+   radial-gradient(ellipse 60% 18% at 50% 100%,rgba(242,165,65,.10),transparent 70%),
+   var(--k)}
+.stage::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.beam{position:absolute;left:var(--sx);top:-20%;width:2px;height:0;pointer-events:none}
+.name{position:relative;padding-top:120px}
+.name h1{font:400 clamp(72px,15.5vw,236px)/.84 var(--disp);letter-spacing:-.025em;position:relative;margin-left:-.04em}
+.name h1 .base{color:#2C2825;display:block}
+.name h1 .lit{position:absolute;inset:0;color:var(--w);
+  -webkit-mask-image:radial-gradient(circle 330px at var(--mx) var(--my),#000 25%,transparent 72%);mask-image:radial-gradient(circle 330px at var(--mx) var(--my),#000 25%,transparent 72%)}
+.roles{display:flex;flex-wrap:wrap;gap:10px 26px;align-items:center;margin:26px 0 0;font-size:clamp(17px,1.8vw,21px);color:var(--dim)}
+.roles b{color:var(--w);font-weight:500}
+.roles button{display:inline-flex;align-items:center;gap:10px;color:var(--w);border:1px solid rgba(241,233,220,.3);border-radius:999px;padding:10px 18px 10px 12px;font-size:15px;transition:border-color .2s,background-color .2s}
+.roles button:hover{border-color:var(--amber);background:rgba(242,165,65,.08)}
+.roles button span{width:28px;height:28px;border-radius:50%;background:var(--amber);color:#1A1208;display:grid;place-items:center}
+.roles button span svg{width:12px;height:12px;fill:currentColor;stroke:none}
+.doors{display:grid;grid-template-columns:repeat(3,1fr);margin:56px 0 0;border-top:1px solid var(--line);position:relative;z-index:2}
+.door{position:relative;text-align:left;padding:26px 26px 30px 0;text-decoration:none;display:block;overflow:hidden}
+.door+.door{padding-left:26px;border-left:1px solid var(--line)}
+.door::before{content:"";position:absolute;left:0;right:0;top:-1px;height:3px;background:var(--g);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease)}
+.door::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 80% 120% at 30% 0%,color-mix(in srgb,var(--g) 22%,transparent),transparent 70%);opacity:0;transition:opacity .45s}
+.door:hover::before,.door:focus-visible::before{transform:none}
+.door:hover::after,.door:focus-visible::after{opacity:1}
+.door small{position:relative;z-index:1;display:flex;align-items:center;gap:8px;font-size:13px;color:var(--dim)}
+.door small i{width:10px;height:10px;border-radius:2px;background:var(--g)}
+.door h2{position:relative;z-index:1;font:400 clamp(34px,4vw,50px)/1 var(--disp);margin:10px 0 8px}
+.door p{position:relative;z-index:1;color:var(--dim);font-size:15px;max-width:30ch}
+
+/* seções */
+section.sec{padding-top:120px;padding-bottom:40px;position:relative}
+.sh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:end;margin-bottom:46px}
+.sh .tag{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--dim);margin-bottom:14px}
+.sh .tag i{width:22px;height:4px;background:var(--g);transform:rotate(-8deg)}
+.sh h2{font:400 clamp(52px,7.4vw,108px)/.9 var(--disp);letter-spacing:-.02em}
+.sh p{color:var(--dim);font-size:17px;max-width:46ch}
+
+.ph{position:relative;overflow:hidden;background:#0D0C0B;border-radius:4px}
+.ph svg{display:block;width:100%;height:100%}
+.ph figcaption{position:absolute;left:10px;bottom:8px;font-size:11.5px;color:rgba(241,233,220,.55)}
+
+/* atriz */
+.atriz-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:36px;align-items:start}
+.reel{aspect-ratio:16/9;cursor:pointer}
+.reel .play{position:absolute;inset:0;display:grid;place-items:center}
+.reel .play span{width:84px;height:84px;border-radius:50%;background:rgba(241,233,220,.92);color:var(--k);display:grid;place-items:center;transition:transform .35s var(--ease)}
+.reel:hover .play span{transform:scale(1.08)}
+.reel .play svg{width:26px;height:26px;fill:currentColor;stroke:none;margin-left:4px}
+.reel .lab{position:absolute;left:18px;top:16px;font-size:14px;color:var(--w)}
+dl.data{display:grid;grid-template-columns:auto 1fr;gap:12px 22px;font-size:15.5px}
+dl.data dt{color:var(--dim)}
+dl.data dd{color:var(--w)}
+.heads{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:22px}
+.heads .ph{aspect-ratio:4/5}
+.works{width:100%;border-collapse:collapse;margin-top:56px;font-size:15.5px}
+.works caption{text-align:left;font:400 30px/1 var(--disp);padding-bottom:16px}
+.works th{text-align:left;font-weight:400;color:var(--dim2);font-size:13px;padding:10px 12px 10px 0;border-bottom:1px solid var(--line)}
+.works td{padding:16px 12px 16px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.works td:first-child{color:var(--dim);font-variant-numeric:tabular-nums;width:72px}
+.works td.t{font-family:var(--disp);font-size:20px;line-height:1.2}
+.works tr.new td{animation:flash 2.4s ease}
+@keyframes flash{0%,30%{background:rgba(228,214,75,.14)}100%{background:transparent}}
+
+/* direção: cartazes */
+.posters{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(260px,31%);gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:14px;scrollbar-width:thin;scrollbar-color:#3A352F transparent}
+.poster{scroll-snap-align:start;text-align:left;display:block}
+.poster .ph{aspect-ratio:2/3;transition:transform .5s var(--ease)}
+.poster:hover .ph{transform:translateY(-6px)}
+.poster .pt{position:absolute;left:18px;right:18px;bottom:18px}
+.poster .pt small{font-size:13px;color:rgba(241,233,220,.75)}
+.poster .pt h3{font:400 30px/1.02 var(--disp);margin-top:4px;text-shadow:0 2px 20px rgba(0,0,0,.6)}
+.poster .meta{display:flex;justify-content:space-between;margin-top:12px;font-size:14px;color:var(--dim)}
+.poster.new{animation:pop 1s var(--ease)}
+@keyframes pop{from{opacity:0;transform:translateY(20px)}}
+
+/* programa (modal) */
+.modal{position:fixed;inset:0;z-index:70;display:grid;place-items:center;padding:20px;background:rgba(8,7,6,.78);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s .35s}
+.modal.on{opacity:1;visibility:visible;transition:opacity .35s}
+.sheet{width:min(980px,100%);max-height:calc(100dvh - 40px);overflow:auto;background:var(--w);color:#1A1816;border-radius:6px;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);transform:translateY(16px);transition:transform .45s var(--ease)}
+.modal.on .sheet{transform:none}
+.sheet .ph{border-radius:0;min-height:100%}
+.sheet .tx{padding:34px 36px 30px;position:relative}
+.sheet .x{position:absolute;right:14px;top:14px;width:40px;height:40px;border-radius:50%;border:1px solid #D7CDBE;display:grid;place-items:center}
+.sheet small{font-size:13px;color:#7A7062}
+.sheet h3{font:400 44px/1 var(--disp);margin:6px 0 14px}
+.sheet p{color:#3D3833;font-size:15.5px}
+.sheet h4{font-size:13px;font-weight:600;color:#7A7062;margin:22px 0 8px}
+.sheet dl{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;font-size:14.5px}
+.sheet dt{color:#7A7062}
+.sheet blockquote{font:400 22px/1.3 var(--disp);border-left:3px solid var(--g,#F2A541);padding-left:14px;color:#1A1816}
+.sheet cite{display:block;font:400 13px var(--sans);color:#7A7062;margin-top:6px;font-style:normal}
+.vid{width:min(980px,100%);aspect-ratio:16/9;position:relative;border-radius:6px;overflow:hidden;transform:translateY(16px);transition:transform .45s var(--ease)}
+.modal.on .vid{transform:none}
+.vid .note{position:absolute;left:0;right:0;bottom:0;padding:16px 20px;background:linear-gradient(transparent,rgba(0,0,0,.8));font-size:14.5px;color:var(--w)}
+.vid .x{position:absolute;right:14px;top:14px;width:40px;height:40px;border-radius:50%;background:rgba(0,0,0,.5);display:grid;place-items:center;color:var(--w)}
+
+/* técnica: mesa de luz */
+.tec{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:40px;align-items:start}
+.board{background:var(--k2);border:1px solid var(--line);border-radius:8px;padding:16px}
+.mini{position:relative;aspect-ratio:16/9;border-radius:4px;overflow:hidden;background:#090807}
+.mini .l{position:absolute;inset:0;transition:opacity 1.2s ease}
+.mini .floor{position:absolute;left:8%;right:8%;bottom:0;height:42%;background:linear-gradient(#1B1916,#100F0D);clip-path:polygon(8% 0,92% 0,100% 100%,0 100%)}
+.mini svg.set{position:absolute;inset:0;width:100%;height:100%}
+.mini .lbl{position:absolute;left:12px;top:10px;font-size:12.5px;color:rgba(241,233,220,.6)}
+.faders{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:16px}
+.fd{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--dim)}
+.fd span{display:flex;justify-content:space-between}
+.fd b{color:var(--w);font-weight:500;font-variant-numeric:tabular-nums}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:30px;background:transparent}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(90deg,var(--c) var(--v),#3A352F var(--v))}
+input[type=range]::-moz-range-track{height:4px;border-radius:2px;background:#3A352F}
+input[type=range]::-moz-range-progress{height:4px;border-radius:2px;background:var(--c)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-9px;border-radius:4px;background:var(--w);border:3px solid var(--k2);box-shadow:0 0 0 1px #4A443D}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:4px;background:var(--w);border:3px solid var(--k2)}
+.cues{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.cue{border:1px solid var(--line);border-radius:6px;padding:8px 12px;font-size:13.5px;color:var(--dim);transition:border-color .2s,color .2s,background-color .2s}
+.cue:hover{color:var(--w);border-color:#4A443D}
+.cue.on{color:var(--k);background:var(--w);border-color:var(--w)}
+.funcs{list-style:none;display:grid;gap:0}
+.funcs li{padding:16px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:150px 1fr;gap:16px}
+.funcs b{font:400 21px/1.15 var(--disp);font-weight:400}
+.funcs span{color:var(--dim);font-size:15px}
+
+/* agenda */
+.agenda{border-top:1px solid var(--line)}
+.ag{display:grid;grid-template-columns:150px minmax(0,1fr) minmax(0,.9fr) auto;gap:20px;align-items:center;padding:22px 0;border-bottom:1px solid var(--line)}
+.ag .d{font:400 38px/1 var(--disp)}
+.ag .d small{display:block;font:400 13px var(--sans);color:var(--dim);margin-top:6px}
+.ag h3{font:400 24px/1.15 var(--disp);font-weight:400}
+.ag p{color:var(--dim);font-size:15px}
+.ag .role{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--dim);margin-top:4px}
+.ag .role i{width:8px;height:8px;border-radius:2px;background:var(--g)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border-radius:999px;padding:12px 20px;font-weight:600;font-size:15px;text-decoration:none;transition:background-color .2s,border-color .2s,transform .12s var(--ease),color .2s}
+.btn:active{transform:scale(.98)}
+.btn.line{border:1px solid rgba(241,233,220,.35)}
+.btn.line:hover{border-color:var(--w)}
+.btn.lt{background:var(--w);color:var(--k)}
+.btn.dk{background:var(--k);color:var(--w)}
+.btn.dk:hover{background:#2A2622}
+
+/* editais */
+.edital{margin-top:120px;background:var(--w);color:#1A1816}
+.edital .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:56px;align-items:center;padding-top:90px;padding-bottom:90px}
+.edital h2{font:400 clamp(44px,5.6vw,80px)/.95 var(--disp);letter-spacing:-.02em}
+.edital p{color:#4A443D;font-size:17px;max-width:48ch;margin:18px 0 26px}
+.edital ul{list-style:none;margin:-8px 0 26px;display:grid;gap:8px;font-size:15.5px;color:#3D3833}
+.edital li{display:flex;gap:10px;align-items:flex-start}
+.edital li svg{color:#8A6A2C;margin-top:3px}
+.doc{background:#fff;border-radius:4px;box-shadow:0 30px 60px -28px rgba(26,24,22,.45),0 0 0 1px rgba(26,24,22,.06);aspect-ratio:1/1.414;padding:9%;transform:rotate(2deg);transition:transform .6s var(--ease);font-size:9px;color:#3D3833;overflow:hidden}
+.doc:hover{transform:rotate(0)}
+.doc h5{font:400 24px/1 var(--disp);color:#1A1816}
+.doc .r{color:#7A7062;margin:4px 0 12px;font-size:9.5px}
+.doc .bar{height:1px;background:#E3DACB;margin:10px 0}
+.doc .ln{height:5px;border-radius:2px;background:#EEE7DB;margin:5px 0}
+.doc .row{display:grid;grid-template-columns:22px 1fr 1fr;gap:6px;margin:5px 0}
+.doc .row i{height:5px;border-radius:2px;background:#E6DDCF}
+
+/* painel */
+.cms{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:46px;align-items:start}
+.form{background:var(--k2);border:1px solid var(--line);border-radius:10px;padding:22px}
+.form .top{display:flex;align-items:center;gap:10px;font-size:13.5px;color:var(--dim);padding-bottom:14px;margin-bottom:16px;border-bottom:1px solid var(--line)}
+.form .top i{width:8px;height:8px;border-radius:50%;background:#58C27D}
+.fl{display:block;margin-bottom:14px;font-size:13.5px;color:var(--dim)}
+.fl input,.fl select{display:block;width:100%;margin-top:6px;background:var(--k);border:1px solid var(--line);border-radius:8px;padding:11px 12px;color:var(--w);font-size:15.5px;outline:none;transition:border-color .2s}
+.fl input:focus,.fl select:focus{border-color:var(--amber)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fmsg{font-size:14px;color:#8FD7A5;min-height:22px;margin-top:10px}
+
+/* contato */
+.contact h2{font:400 clamp(56px,9vw,140px)/.88 var(--disp);letter-spacing:-.025em}
+.who{display:flex;flex-wrap:wrap;gap:10px;margin:30px 0 22px}
+.who button{border:1px solid var(--line);border-radius:999px;padding:10px 16px;font-size:15px;color:var(--dim);display:flex;gap:8px;align-items:center;transition:color .2s,border-color .2s,background-color .2s}
+.who button i{width:9px;height:9px;border-radius:2px;background:var(--g)}
+.who button.on{color:var(--w);border-color:var(--g);background:color-mix(in srgb,var(--g) 12%,transparent)}
+.cbox{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;align-items:start}
+.msgp{background:var(--k2);border:1px solid var(--line);border-radius:10px;padding:18px 20px;color:var(--dim);font-size:15px;white-space:pre-line}
+.msgp small{display:block;color:var(--dim2);font-size:12.5px;margin-bottom:6px}
+.chan{display:grid;gap:12px}
+.chan a{display:flex;justify-content:space-between;align-items:center;padding:16px 0;border-bottom:1px solid var(--line);text-decoration:none;font-size:17px;transition:color .2s}
+.chan a span{color:var(--dim);font-size:14px}
+.chan a:hover{color:var(--amber)}
+footer{margin-top:110px;border-top:1px solid var(--line);padding:30px 0 90px;color:var(--dim2);font-size:13.5px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+#printdoc{display:none}
+
+@media (max-width:900px){
+  nav.top .links{display:none}
+  .menu-b{display:inline-flex;margin-left:auto;border:1px solid rgba(241,233,220,.3);border-radius:999px;padding:8px 14px;font-size:14px}
+  nav.top .cta-s{display:none}
+  .doors{grid-template-columns:1fr}
+  .door,.door+.door{padding:20px 0 22px;border-left:0;border-bottom:1px solid var(--line)}
+  .sh,.atriz-grid,.tec,.edital .wrap,.cms,.cbox{grid-template-columns:1fr}
+  .sh{gap:16px;margin-bottom:30px}
+  section.sec{padding-top:90px}
+  .posters{grid-auto-columns:76%}
+  .sheet{grid-template-columns:1fr}
+  .sheet .ph{aspect-ratio:16/10;min-height:0}
+  .sheet .tx{padding:26px 22px}
+  .ag{grid-template-columns:1fr auto;gap:8px 16px}
+  .ag .d{grid-column:1/-1;font-size:30px}
+  .ag .d small{display:inline;margin-left:8px}
+  .faders{grid-template-columns:repeat(2,1fr)}
+  .funcs li{grid-template-columns:1fr;gap:4px}
+  .works th:nth-child(4),.works td:nth-child(4){display:none}
+  .edital .wrap{padding-top:64px;padding-bottom:64px;gap:36px}
+  .doc{max-width:360px}
+  .name{padding-top:96px}
+  .mnav{position:fixed;inset:0;z-index:65;background:rgba(18,17,16,.97);display:flex;flex-direction:column;justify-content:center;padding:24px;gap:6px;opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s}
+  .mnav.on{opacity:1;visibility:visible;transition:opacity .3s}
+  .mnav a{font:400 46px/1.15 var(--disp);text-decoration:none}
+  .mnav button{position:absolute;right:20px;top:20px;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:14px}
+}
+@media (min-width:901px){.mnav{display:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+@media print{
+  @page{size:A4;margin:16mm}
+  body{background:#fff;color:#1A1816;font-size:10.5pt}
+  body>*:not(#printdoc){display:none!important}
+  #printdoc{display:block!important;font-family:var(--sans)}
+  #printdoc h1{font:400 34pt/1 var(--disp)}
+  #printdoc .r{color:#6F685E;margin:4pt 0 10pt}
+  #printdoc h2{font:400 15pt var(--disp);margin:16pt 0 6pt;padding-bottom:4pt;border-bottom:1px solid #DDD3C4}
+  #printdoc table{width:100%;border-collapse:collapse;font-size:9.5pt}
+  #printdoc td,#printdoc th{text-align:left;padding:4pt 6pt 4pt 0;border-bottom:1px solid #EEE6DA;vertical-align:top}
+  #printdoc th{color:#6F685E;font-weight:400}
+  #printdoc .foot{margin-top:18pt;color:#8A8276;font-size:8.5pt}
+  #printdoc .contact{display:flex;gap:16pt;font-size:9.5pt;color:#3D3833}
+}
+</style>
+</head>
+<body>
+<div class="demo"><b>Demonstração de portfólio, criada por Everton Ferreira.</b> A artista, os espetáculos, as fotos e os textos são fictícios. O site final segue a sua estética, o seu material e o que você quiser.</div>
+
+<div class="sinal" id="sinal" aria-hidden="true">
+  <div class="b"><div class="dots"><i></i><i></i><i></i></div><p id="sinalTx">&nbsp;</p><small>O espetáculo vai começar</small></div>
+  <button id="skip">Pular</button>
+</div>
+
+<button class="badge" id="badge" aria-expanded="false"><i></i><span>Isto é uma demonstração</span><p>Criada para mostrar como o seu portfólio pode funcionar. Cores, fontes, seções e textos mudam conforme a sua identidade e o seu material.</p></button>
+
+<div class="mnav" id="mnav"><button id="mclose">Fechar</button><a href="#atriz">Atriz</a><a href="#direcao">Direção</a><a href="#tecnica">Técnica</a><a href="#agenda">Agenda</a><a href="#contato">Contato</a></div>
+
+<header class="stage" id="stage">
+  <nav class="top"><div class="wrap"><a class="mark" href="#">Cora Valadares</a>
+    <div class="links"><a href="#atriz">Atriz</a><a href="#direcao">Direção</a><a href="#tecnica">Técnica</a><a href="#agenda">Agenda</a><a href="#editais">Portfólio em PDF</a></div>
+    <a class="cta-s" href="#contato">Contato</a><button class="menu-b" id="menuB">Menu</button></div></nav>
+  <div class="wrap name">
+    <h1 aria-label="Cora Valadares"><span class="base">Cora<br>Valadares</span><span class="lit" aria-hidden="true">Cora<br>Valadares</span></h1>
+    <div class="roles"><span><b>Atriz, diretora e técnica de espetáculos.</b> Doze anos de palco, de Curitiba para o Brasil.</span>
+      <button id="openReel"><span><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg></span>Assistir ao vídeo de cenas</button></div>
+    <div class="doors">
+      <a class="door" href="#atriz" style="--g:var(--amber)"><small><i></i>Para quem escala elenco</small><h2>Atriz</h2><p>Vídeo de cenas, fotos e características para teste.</p></a>
+      <a class="door" href="#direcao" style="--g:var(--rose)"><small><i></i>Para produtoras e companhias</small><h2>Direção</h2><p>Espetáculos dirigidos, ficha técnica e crítica.</p></a>
+      <a class="door" href="#tecnica" style="--g:var(--blue)"><small><i></i>Para montagens e festivais</small><h2>Técnica</h2><p>Iluminação, operação e direção de palco.</p></a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="sec wrap" id="atriz" style="--g:var(--amber)">
+    <div class="sh"><div><div class="tag"><i></i>Para quem escala elenco</div><h2>Atriz</h2></div>
+      <p>Trabalho com dramaturgia contemporânea, comédia física e teatro para a infância. Disponível para teatro, cinema e publicidade.</p></div>
+    <div class="atriz-grid">
+      <div>
+        <figure class="ph reel" id="reel" role="button" tabindex="0" aria-label="Assistir ao vídeo de cenas"></figure>
+        <div class="heads" id="heads"></div>
+      </div>
+      <dl class="data">
+        <dt>Altura</dt><dd>1,68 m</dd><dt>Idade cênica</dt><dd>28 a 40 anos</dd><dt>Idiomas</dt><dd>Português, espanhol fluente, inglês intermediário</dd>
+        <dt>Habilidades</dt><dd>Canto (mezzo), palhaçaria, dança contemporânea, acrobacia de solo</dd><dt>Registro</dt><dd>DRT nº 00000 (exemplo)</dd><dt>Formação</dt><dd>Bacharel em Artes Cênicas</dd>
+        <dt>Base</dt><dd>Curitiba, disponível para viagens</dd>
+      </dl>
+    </div>
+    <table class="works" id="tAtriz"><caption>Trabalhos como atriz</caption><thead><tr><th>Ano</th><th>Espetáculo</th><th>Personagem</th><th>Direção</th></tr></thead><tbody></tbody></table>
+  </section>
+
+  <section class="sec wrap" id="direcao" style="--g:var(--rose)">
+    <div class="sh"><div><div class="tag"><i></i>Para produtoras e companhias</div><h2>Direção</h2></div>
+      <p>Espetáculos de pequeno e médio porte, pensados para circular. Toque num cartaz para abrir o programa completo.</p></div>
+    <div class="posters" id="posters"></div>
+  </section>
+
+  <section class="sec wrap" id="tecnica" style="--g:var(--blue)">
+    <div class="sh"><div><div class="tag"><i></i>Para montagens e festivais</div><h2>Técnica</h2></div>
+      <p>Desenho e operação de luz, operação de som e direção de palco. Experimente a mesa de luz abaixo.</p></div>
+    <div class="tec">
+      <div class="board">
+        <div class="mini" id="mini"><span class="lbl" id="cueLbl">Cena 1: abertura</span></div>
+        <div class="faders" id="faders"></div>
+        <div class="cues" id="cues"></div>
+      </div>
+      <div>
+        <ul class="funcs">
+          <li><b>Desenho de luz</b><span>Criação do roteiro de luz a partir da dramaturgia, com mapa de luz e plano de afinação.</span></li>
+          <li><b>Operação de luz e som</b><span>Mesas analógicas e digitais, sistemas DMX e programação de cenas.</span></li>
+          <li><b>Direção de palco</b><span>Condução de ensaio técnico, marcação de cena e chamada de deixas.</span></li>
+          <li><b>Montagem</b><span>Rider técnico, adaptação a espaços alternativos e turnês.</span></li>
+        </ul>
+        <table class="works" id="tTec" style="margin-top:40px"><caption>Montagens recentes</caption><thead><tr><th>Ano</th><th>Espetáculo</th><th>Função</th><th>Companhia</th></tr></thead><tbody></tbody></table>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec wrap" id="agenda">
+    <div class="sh"><div><div class="tag" style="--g:var(--tape)"><i></i>Próximas apresentações</div><h2>Agenda</h2></div><p>Datas atualizadas pela própria artista no painel do site.</p></div>
+    <div class="agenda" id="agendaL"></div>
+  </section>
+
+  <section class="edital" id="editais">
+    <div class="wrap">
+      <div>
+        <h2>Portfólio pronto para editais</h2>
+        <p>Editais de cultura pedem portfólio e currículo com comprovação. Um toque gera tudo num PDF formatado, pronto para anexar ou mandar para produtoras.</p>
+        <ul><li><svg class="i" viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg>Sempre atualizado com o que está no site</li><li><svg class="i" viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg>Trabalhos separados por função, com ano e companhia</li><li><svg class="i" viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg>Contato e links no rodapé de cada página</li></ul>
+        <button class="btn dk" id="pdfB"><svg class="i" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Gerar portfólio em PDF</button>
+      </div>
+      <div class="doc" aria-hidden="true"><h5>Cora Valadares</h5><div class="r">Atriz, diretora e técnica de espetáculos</div><div class="bar"></div>
+        <div class="ln" style="width:92%"></div><div class="ln" style="width:86%"></div><div class="ln" style="width:70%"></div><div class="bar"></div>
+        <div class="row"><i></i><i></i><i></i></div><div class="row"><i></i><i></i><i></i></div><div class="row"><i></i><i></i><i></i></div><div class="row"><i></i><i></i><i></i></div><div class="bar"></div>
+        <div class="row"><i></i><i></i><i></i></div><div class="row"><i></i><i></i><i></i></div><div class="row"><i></i><i></i><i></i></div><div class="bar"></div><div class="ln" style="width:60%"></div></div>
+    </div>
+  </section>
+
+  <section class="sec wrap" id="painel">
+    <div class="sh"><div><div class="tag" style="--g:#58C27D"><i></i>Você atualiza sozinha</div><h2>Estreou? Publique.</h2></div>
+      <p>Um painel simples para acrescentar espetáculos e datas sem depender de programador. Teste: o trabalho aparece no site e no PDF na hora.</p></div>
+    <div class="cms">
+      <form class="form" id="cmsF">
+        <div class="top"><i></i>Painel da artista (demonstração)</div>
+        <label class="fl">Nome do espetáculo<input id="fT" required placeholder="Ex.: O Silêncio das Coisas"></label>
+        <div class="two"><label class="fl">Ano<input id="fY" required inputmode="numeric" value="2026"></label>
+          <label class="fl">Sua função<select id="fR"><option value="dir">Direção</option><option value="atriz">Atriz</option><option value="tec">Técnica</option></select></label></div>
+        <label class="fl" id="fDl">Companhia<input id="fD" placeholder="Ex.: Cia. Vento Sul"></label>
+        <button class="btn lt" style="width:100%">Publicar no site</button>
+        <div class="fmsg" id="fMsg" role="status"></div>
+      </form>
+      <div class="ph" style="aspect-ratio:4/3" id="cmsArt"></div>
+    </div>
+  </section>
+
+  <section class="sec wrap contact" id="contato">
+    <h2>Vamos criar algo juntos?</h2>
+    <div class="who" id="who">
+      <button class="on" data-w="elenco" style="--g:var(--amber)"><i></i>Sou de elenco</button>
+      <button data-w="direcao" style="--g:var(--rose)"><i></i>Quero contratar a direção</button>
+      <button data-w="tecnica" style="--g:var(--blue)"><i></i>Preciso de técnica</button>
+    </div>
+    <div class="cbox">
+      <div><div class="msgp" id="msgp"></div><a class="btn lt" id="waB" href="#" target="_blank" rel="noopener" style="margin-top:14px"><svg class="i" viewBox="0 0 24 24"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.2A8 8 0 1 1 20 12z"/></svg>Enviar pelo WhatsApp</a></div>
+      <div class="chan"><a href="mailto:contato@exemplo.com">contato@exemplo.com<span>E-mail</span></a><a href="#" onclick="return false">@coravaladares<span>Instagram</span></a><a href="#" onclick="return false">Rider técnico (PDF)<span>Download</span></a></div>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap"><span>Demonstração criada por Everton Ferreira para a proposta. Artista e conteúdo fictícios.</span><span><a href="https://github.com/he445" target="_blank" rel="noopener">github.com/he445</a></span></div></footer>
+
+<div class="modal" id="mProg" role="dialog" aria-modal="true"><div class="sheet" id="sheet"></div></div>
+<div class="modal" id="mReel" role="dialog" aria-modal="true" aria-label="Vídeo de cenas"><div class="vid" id="vid"></div></div>
+<div id="printdoc"></div>
+
+<script>
+/* ========= ilustrações de cena (no lugar das fotos) ========= */
+const FIG="M0-62c5 0 9-4 9-9s-4-9-9-9-9 4-9 9 4 9 9 9zM-11-58c-6 2-8 8-9 16l-6 40h7l5-30 2 34-4 60h8l7-52 7 52h8l-4-60 2-34 5 30h7l-6-40c-1-8-3-14-9-16z";
+let uid=0;
+function scene(o={}){const id="s"+(uid++),g=o.gel||"#F2A541",x=o.x??50,w=o.w??800,h=o.h??500,kind=o.kind||"figure";
+  const cx=w*x/100,floorY=h*.78;
+  const set={
+    figure:`<path d="${FIG}" transform="translate(${cx} ${floorY-58}) scale(${h/520})" fill="#0A0908"/>`,
+    duo:`<path d="${FIG}" transform="translate(${cx-w*.08} ${floorY-58}) scale(${h/520})" fill="#0A0908"/><path d="${FIG}" transform="translate(${cx+w*.09} ${floorY-52}) scale(${h/560}) rotate(4)" fill="#0A0908"/>`,
+    chair:`<g transform="translate(${cx} ${floorY}) scale(${h/500})" fill="#0A0908"><rect x="-40" y="-120" width="8" height="120"/><rect x="24" y="-60" width="8" height="60"/><rect x="-40" y="-64" width="72" height="9"/><rect x="-40" y="-126" width="8" height="70"/></g><path d="${FIG}" transform="translate(${cx+w*.2} ${floorY-58}) scale(${h/600})" fill="#0A0908" opacity=".9"/>`,
+    door:`<g transform="translate(${cx} ${floorY})" fill="none" stroke="#0A0908" stroke-width="${h/60}"><rect x="${-h*.13}" y="${-h*.5}" width="${h*.26}" height="${h*.5}"/></g><path d="${FIG}" transform="translate(${cx} ${floorY-58}) scale(${h/640})" fill="#0A0908"/>`,
+    ladder:`<g transform="translate(${cx} ${floorY}) scale(${h/500})" stroke="#0A0908" stroke-width="7" fill="none"><path d="M-40 0l30-220M40 0l-30-220"/>${[0,1,2,3,4,5].map(i=>`<path d="M${-36+i*5} ${-30-i*35}h${72-i*10}"/>`).join("")}</g>`,
+    empty:""};
+  return `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>
+   <radialGradient id="${id}p" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="${g}" stop-opacity=".55"/><stop offset="1" stop-color="${g}" stop-opacity="0"/></radialGradient>
+   <linearGradient id="${id}b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${g}" stop-opacity="0"/><stop offset=".5" stop-color="${g}" stop-opacity=".16"/><stop offset="1" stop-color="${g}" stop-opacity=".34"/></linearGradient>
+   <linearGradient id="${id}f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16130F"/><stop offset="1" stop-color="#0A0908"/></linearGradient>
+   ${o.gel2?`<radialGradient id="${id}q" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="${o.gel2}" stop-opacity=".45"/><stop offset="1" stop-color="${o.gel2}" stop-opacity="0"/></radialGradient>`:""}
+  </defs><rect width="${w}" height="${h}" fill="#0C0B0A"/>
+  ${o.gel2?`<ellipse cx="${w*(o.x2??20)/100}" cy="${h*.45}" rx="${w*.32}" ry="${h*.5}" fill="url(#${id}q)"/>`:""}
+  <rect y="${floorY}" width="${w}" height="${h-floorY}" fill="url(#${id}f)"/>
+  <polygon points="${cx-w*.03},0 ${cx+w*.03},0 ${cx+w*.17},${floorY} ${cx-w*.17},${floorY}" fill="url(#${id}b)"/>
+  <ellipse cx="${cx}" cy="${floorY+h*.03}" rx="${w*.2}" ry="${h*.07}" fill="url(#${id}p)"/>
+  ${set[kind]}</svg>`}
+
+/* ========= dados ========= */
+const D={
+ atriz:[["2025","A Casa das Marés","Helena","Cora Valadares"],["2024","Ruído Branco","Ana Maria","Joaquim Prates"],["2023","O Riso dos Outros","Palhaça Fuá","Coletivo Picadeiro"],["2022","Quarto 204","Dora","Lia Bastos"],["2020","Vento Norte","Coro","Marcelo Antunes"]],
+ tec:[["2025","Festival de Teatro de Inverno","Coordenação técnica","Produção do festival"],["2024","Ruído Branco","Desenho de luz","Cia. Lâmina"],["2024","Mãos de Barro","Operação de luz e som","Grupo Argila"],["2023","Inventário de Ausências","Direção de palco","Cia. Vento Sul"]],
+ dir:[{t:"A Casa das Marés",y:"2025",g:"#EE6481",k:"duo",sin:"Duas irmãs voltam à casa da infância, no litoral, para decidir o que fazer com ela. Entre caixas e marés, o que não foi dito começa a subir.",
+       ft:[["Direção","Cora Valadares"],["Dramaturgia","Lia Bastos"],["Elenco","Cora Valadares e Tainá Rocha"],["Luz","Cora Valadares"],["Duração","70 min"],["Classificação","12 anos"]],q:"Uma direção que confia no silêncio e no tempo do público.",qs:"Trecho de crítica (texto de exemplo)",temp:"Temporadas em Curitiba e São Paulo, circulação pelo Sul"},
+      {t:"Inventário de Ausências",y:"2023",g:"#7690FF",k:"chair",sin:"Um homem cataloga os objetos de quem foi embora. Cada objeto abre uma lembrança, e cada lembrança muda o inventário.",
+       ft:[["Direção","Cora Valadares"],["Dramaturgia","Coletiva"],["Elenco","Marcelo Antunes"],["Luz","Rafa Lemos"],["Duração","55 min"],["Classificação","14 anos"]],q:"Um solo delicado sobre o que fica quando as pessoas partem.",qs:"Trecho de crítica (texto de exemplo)",temp:"Selecionado para três festivais nacionais"},
+      {t:"Pequeno Manual para Desaparecer",y:"2021",g:"#F2A541",k:"door",sin:"Teatro para a infância. Uma menina descobre que pode sumir quando quer, e precisa aprender a voltar.",
+       ft:[["Direção","Cora Valadares"],["Dramaturgia","Cora Valadares"],["Elenco","Tainá Rocha e Leo Faria"],["Cenografia","Ateliê Corda"],["Duração","50 min"],["Classificação","Livre"]],q:"Um espetáculo que conversa com as crianças sem subestimá-las.",qs:"Trecho de crítica (texto de exemplo)",temp:"Mais de 80 apresentações em escolas e teatros"}],
+ agenda:[{d:"16 jan",w:"sexta, 20h",t:"A Casa das Marés",p:"Teatro do Bairro, Curitiba",r:"Direção e atuação",g:"var(--rose)"},
+         {d:"24 jan",w:"sábado, 16h",t:"Pequeno Manual para Desaparecer",p:"Sesc da Esquina, Londrina",r:"Direção",g:"var(--amber)"},
+         {d:"07 fev",w:"sábado, 19h",t:"Festival de Teatro de Inverno",p:"Centro Cultural, Florianópolis",r:"Coordenação técnica",g:"var(--blue)"}]};
+try{const s=JSON.parse(localStorage.getItem("cv-extra")||"null");if(s){["atriz","tec"].forEach(k=>D[k].unshift(...(s[k]||[])));D.dir.unshift(...(s.dir||[]))}}catch(e){}
+const extra=(()=>{try{return JSON.parse(localStorage.getItem("cv-extra")||"null")||{atriz:[],tec:[],dir:[]}}catch(e){return{atriz:[],tec:[],dir:[]}}})();
+const $=s=>document.querySelector(s);
+
+/* ========= abertura: terceiro sinal ========= */
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+(function(){const S=$("#sinal");let seen=false;try{seen=sessionStorage.getItem("cv-sinal")}catch(e){}
+  const end=()=>{S.classList.add("out");try{sessionStorage.setItem("cv-sinal","1")}catch(e){}};
+  if(seen||reduce){S.style.display="none";return}
+  const dots=S.querySelectorAll(".dots i"),tx=$("#sinalTx"),L=["Primeiro sinal","Segundo sinal","Terceiro sinal"];
+  L.forEach((t,i)=>setTimeout(()=>{dots[i].classList.add("on");tx.textContent=t},250+i*650));
+  const t=setTimeout(end,2500);$("#skip").onclick=()=>{clearTimeout(t);end()};S.onclick=e=>{if(e.target===S){clearTimeout(t);end()}}})();
+
+/* ========= holofote que segue ========= */
+(function(){const st=$("#stage"),h1=st.querySelector("h1");let tx=.62,ty=.42,x=tx,y=ty,moving=false,last=performance.now(),manual=0;
+  const fine=matchMedia("(pointer:fine)").matches;
+  st.addEventListener("pointermove",e=>{const r=st.getBoundingClientRect();tx=(e.clientX-r.left)/r.width;ty=(e.clientY-r.top)/r.height;manual=performance.now();kick()});
+  function kick(){if(!moving){moving=true;requestAnimationFrame(loop)}}
+  function loop(t){
+    if(!fine||t-manual>4000){const k=t/1000;tx=.5+Math.sin(k*.35)*.28;ty=.48+Math.sin(k*.53)*.16}
+    x+=(tx-x)*.075;y+=(ty-y)*.075;
+    const r=st.getBoundingClientRect(),hr=h1.getBoundingClientRect();
+    st.style.setProperty("--sx",(x*100).toFixed(2)+"%");st.style.setProperty("--sy",(y*100).toFixed(2)+"%");
+    h1.style.setProperty("--mx",(x*r.width-(hr.left-r.left)).toFixed(1)+"px");h1.style.setProperty("--my",(y*r.height-(hr.top-r.top)).toFixed(1)+"px");
+    if(reduce){moving=false;return}
+    if(r.bottom<0){moving=false;return}
+    requestAnimationFrame(loop)}
+  kick();addEventListener("scroll",()=>{if(st.getBoundingClientRect().bottom>0)kick()},{passive:true});
+  if(reduce){h1.style.setProperty("--mx","50%");h1.style.setProperty("--my","50%")}})();
+
+/* ========= atriz ========= */
+$("#reel").innerHTML=scene({kind:"figure",gel:"#F2A541",gel2:"#EE6481",x:58,x2:24})+`<span class="lab">Vídeo de cenas, 2 min</span><div class="play"><span><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg></span></div>`;
+$("#heads").innerHTML=[["#F2A541",50],["#EE6481",45],["#7690FF",55]].map(([g,x])=>`<figure class="ph">${scene({kind:"figure",gel:g,x,w:400,h:500})}<figcaption>foto de rosto</figcaption></figure>`).join("");
+function paintTables(){
+  $("#tAtriz tbody").innerHTML=D.atriz.map((r,i)=>`<tr class="${r.n?"new":""}"><td>${r[0]}</td><td class="t">${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join("");
+  $("#tTec tbody").innerHTML=D.tec.map(r=>`<tr class="${r.n?"new":""}"><td>${r[0]}</td><td class="t">${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join("")}
+/* ========= direção ========= */
+function paintPosters(){$("#posters").innerHTML=D.dir.map((p,i)=>`<button class="poster${p.n?" new":""}" data-i="${i}"><figure class="ph">${scene({kind:p.k,gel:p.g,x:50,w:400,h:600})}<div class="pt"><small>${p.y}</small><h3>${p.t}</h3></div></figure><div class="meta"><span>${p.ft[0][1]==="Cora Valadares"?"Direção":"Direção"}</span><span>Abrir programa</span></div></button>`).join("");
+  $("#posters").querySelectorAll(".poster").forEach(b=>b.onclick=()=>openProg(+b.dataset.i))}
+function openProg(i){const p=D.dir[i];
+  $("#sheet").style.setProperty("--g",p.g);
+  $("#sheet").innerHTML=`<figure class="ph">${scene({kind:p.k,gel:p.g,x:50,w:500,h:700})}<figcaption>foto de cena</figcaption></figure>
+   <div class="tx"><button class="x" data-close aria-label="Fechar"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+   <small>Programa do espetáculo, ${p.y}</small><h3>${p.t}</h3><p>${p.sin}</p>
+   <h4>Ficha técnica</h4><dl>${p.ft.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join("")}</dl>
+   <h4>Crítica</h4><blockquote>“${p.q}”<cite>${p.qs}</cite></blockquote>
+   <h4>Circulação</h4><p>${p.temp}</p></div>`;
+  openM("#mProg")}
+function openM(s){const m=$(s);m.classList.add("on");m._prev=document.activeElement;setTimeout(()=>{const c=m.querySelector("[data-close]");if(c)c.focus()},50);document.body.style.overflow="hidden"}
+function closeM(m){m.classList.remove("on");document.body.style.overflow="";if(m._prev)m._prev.focus()}
+document.querySelectorAll(".modal").forEach(m=>m.addEventListener("click",e=>{if(e.target===m||e.target.closest("[data-close]"))closeM(m)}));
+addEventListener("keydown",e=>{if(e.key==="Escape")document.querySelectorAll(".modal.on").forEach(closeM)});
+const openReel=()=>{$("#vid").innerHTML=scene({kind:"duo",gel:"#EE6481",gel2:"#7690FF",x:55,x2:80})+`<button class="x" data-close aria-label="Fechar"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="note">Aqui entra o seu vídeo de cenas, direto do YouTube ou do Vimeo.</div>`;openM("#mReel")};
+$("#openReel").onclick=openReel;$("#reel").onclick=openReel;$("#reel").onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openReel()}};
+
+/* ========= técnica: mesa de luz ========= */
+(function(){const mini=$("#mini");
+  const CH=[{k:"amber",n:"Âmbar",c:"#F2A541",pos:"30% 30%"},{k:"rose",n:"Rosa",c:"#EE6481",pos:"75% 25%"},{k:"blue",n:"Azul",c:"#7690FF",pos:"50% 10%"},{k:"geral",n:"Geral",c:"#F1E9DC",pos:"50% 40%"}];
+  const CUES=[{n:"Cena 1: abertura",v:[80,0,25,10]},{n:"Cena 2: memória",v:[10,70,60,0]},{n:"Cena 3: tempestade",v:[0,20,95,0]},{n:"Agradecimento",v:[30,20,10,90]},{n:"Blackout",v:[0,0,0,0]}];
+  mini.insertAdjacentHTML("afterbegin",`<div class="floor"></div>`+CH.map(c=>`<div class="l" data-k="${c.k}" style="background:radial-gradient(ellipse 55% 75% at ${c.pos},${c.c}${c.k==="geral"?"55":"88"},transparent 70%);mix-blend-mode:screen;opacity:0"></div>`).join("")+
+   `<svg class="set" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice"><path d="${FIG}" transform="translate(360 300) scale(.8)" fill="#0A0908"/><path d="${FIG}" transform="translate(470 306) scale(.74)" fill="#0A0908"/><g transform="translate(220 380)" fill="#0A0908"><rect x="-30" y="-90" width="6" height="90"/><rect x="20" y="-45" width="6" height="45"/><rect x="-30" y="-48" width="56" height="7"/></g></svg>`);
+  const val={};CH.forEach((c,i)=>val[c.k]=CUES[0].v[i]);
+  $("#faders").innerHTML=CH.map(c=>`<label class="fd"><span>${c.n}<b id="v_${c.k}">${val[c.k]}</b></span><input type="range" min="0" max="100" value="${val[c.k]}" data-k="${c.k}" style="--c:${c.c};--v:${val[c.k]}%" aria-label="Intensidade ${c.n}"></label>`).join("");
+  $("#cues").innerHTML=CUES.map((c,i)=>`<button class="cue${i?"":" on"}" data-i="${i}">${c.n}</button>`).join("");
+  const apply=(slow)=>CH.forEach(c=>{const l=mini.querySelector(`[data-k="${c.k}"]`);l.style.transition=slow?"opacity 1.2s ease":"opacity .12s linear";l.style.opacity=val[c.k]/100;
+    const inp=$(`#faders input[data-k="${c.k}"]`);inp.value=val[c.k];inp.style.setProperty("--v",val[c.k]+"%");$("#v_"+c.k).textContent=val[c.k]});
+  $("#faders").querySelectorAll("input").forEach(inp=>inp.oninput=()=>{val[inp.dataset.k]=+inp.value;$("#cues").querySelectorAll(".cue").forEach(b=>b.classList.remove("on"));$("#cueLbl").textContent="Manual";apply(false)});
+  $("#cues").querySelectorAll(".cue").forEach(b=>b.onclick=()=>{const c=CUES[+b.dataset.i];CH.forEach((x,i)=>val[x.k]=c.v[i]);$("#cues").querySelectorAll(".cue").forEach(x=>x.classList.toggle("on",x===b));$("#cueLbl").textContent=c.n;apply(true)});
+  requestAnimationFrame(()=>apply(true))})();
+
+/* ========= agenda ========= */
+$("#agendaL").innerHTML=D.agenda.map(a=>`<div class="ag" style="--g:${a.g}"><div class="d">${a.d}<small>${a.w}</small></div><div><h3>${a.t}</h3><span class="role"><i></i>${a.r}</span></div><p>${a.p}</p><a class="btn line" href="#" onclick="return false">Ingressos</a></div>`).join("");
+
+/* ========= PDF ========= */
+function buildPrint(){const today=new Date().toLocaleDateString("pt-BR");
+  const tb=(h,rows)=>`<table><thead><tr>${h.map(x=>`<th>${x}</th>`).join("")}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(x=>`<td>${x}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+  $("#printdoc").innerHTML=`<h1>Cora Valadares</h1><div class="r">Atriz, diretora e técnica de espetáculos. Curitiba, disponível para viagens.</div>
+   <div class="contact"><span>contato@exemplo.com</span><span>@coravaladares</span><span>DRT nº 00000 (exemplo)</span></div>
+   <h2>Apresentação</h2><p>Atriz, diretora e técnica de iluminação, com doze anos de trabalho em dramaturgia contemporânea, comédia física e teatro para a infância. Bacharel em Artes Cênicas.</p>
+   <h2>Direção</h2>${tb(["Ano","Espetáculo","Dramaturgia","Circulação"],D.dir.map(p=>[p.y,p.t,(p.ft.find(f=>f[0]==="Dramaturgia")||["",""])[1],p.temp]))}
+   <h2>Atuação</h2>${tb(["Ano","Espetáculo","Personagem","Direção"],D.atriz)}
+   <h2>Técnica</h2>${tb(["Ano","Espetáculo","Função","Companhia"],D.tec)}
+   <h2>Próximas apresentações</h2>${tb(["Data","Espetáculo","Local"],D.agenda.map(a=>[a.d+", "+a.w,a.t,a.p]))}
+   <p class="foot">Portfólio gerado em ${today} a partir do site. Documento de demonstração com artista e conteúdo fictícios.</p>`}
+$("#pdfB").onclick=()=>{buildPrint();window.print()};
+addEventListener("beforeprint",buildPrint);
+
+/* ========= painel ========= */
+$("#cmsArt").innerHTML=scene({kind:"ladder",gel:"#58C27D",gel2:"#F2A541",x:60,x2:22})+`<figcaption>foto ilustrativa</figcaption>`;
+const fR=$("#fR"),fDl=$("#fDl");
+const relabel=()=>{fDl.firstChild.textContent=fR.value==="atriz"?"Personagem":fR.value==="tec"?"Função técnica":"Companhia"};fR.onchange=relabel;
+$("#cmsF").onsubmit=e=>{e.preventDefault();const t=$("#fT").value.trim(),y=$("#fY").value.trim()||"2026",d=$("#fD").value.trim(),r=fR.value;if(!t)return;
+  let target;
+  if(r==="dir"){const p={t,y,g:"#58C27D",k:"figure",sin:"Sinopse escrita pela artista no painel.",ft:[["Direção","Cora Valadares"],["Companhia",d||"A definir"]],q:"Espaço para um trecho de crítica.",qs:"Acrescentado pelo painel",temp:"Estreia em "+y,n:1};D.dir.unshift(p);extra.dir.unshift({...p,n:0});paintPosters();target="#direcao"}
+  else{const row=r==="atriz"?[y,t,d||"Personagem","Cora Valadares"]:[y,t,d||"Função técnica","Companhia"];row.n=1;D[r].unshift(row);extra[r].unshift(row.slice());paintTables();target=r==="atriz"?"#atriz":"#tecnica"}
+  try{localStorage.setItem("cv-extra",JSON.stringify(extra))}catch(e){}
+  $("#fMsg").innerHTML=`Publicado. <a href="${target}">Ver no site</a>. Já entra também no PDF.`;$("#fT").value="";$("#fD").value=""};
+
+/* ========= contato ========= */
+const MSG={elenco:"Olá, Cora! Sou produtora de elenco e gostaria de te convidar para um teste. Podemos conversar?",direcao:"Olá, Cora! Tenho interesse em contratar a sua direção para um espetáculo. Podemos conversar sobre a proposta?",tecnica:"Olá, Cora! Estamos montando um espetáculo e precisamos de técnica de luz e palco. Você tem agenda?"};
+function paintMsg(w){$("#msgp").innerHTML=`<small>Mensagem que vai pronta</small>${MSG[w]}`;$("#waB").href="https://wa.me/?text="+encodeURIComponent(MSG[w])}
+$("#who").querySelectorAll("button").forEach(b=>b.onclick=()=>{$("#who").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));paintMsg(b.dataset.w)});
+paintMsg("elenco");
+
+/* ========= menu e aviso ========= */
+$("#menuB").onclick=()=>$("#mnav").classList.add("on");$("#mclose").onclick=()=>$("#mnav").classList.remove("on");
+$("#mnav").querySelectorAll("a").forEach(a=>a.onclick=()=>$("#mnav").classList.remove("on"));
+$("#badge").onclick=()=>{const o=$("#badge").classList.toggle("open");$("#badge").setAttribute("aria-expanded",o)};
+
+paintTables();paintPosters();
+</script>
+</body>
+</html>
