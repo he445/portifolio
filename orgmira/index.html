@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ORG MIRA · Prévia do Bot de Filas</title>
+<meta name="description" content="Prévia visual interativa do bot de filas, partidas e ranking da ORG MIRA para Discord.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0a0c; --side:#0f0f12; --rail:#070708; --panel:#121215; --embed:#16161a;
+    --line:#24242a; --text:#e9e6df; --muted:#8d8a82; --dim:#5d5b56;
+    --gold:#d4af37; --gold2:#f3d77a; --gold3:#9c7a1c; --red:#d9534f; --green:#3fb37f;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{background:var(--bg);color:var(--text);font:15px/1.45 Inter,system-ui,sans-serif;overflow:hidden}
+  .notice{height:34px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:12px;letter-spacing:.02em;
+    background:linear-gradient(90deg,#000,#1a1406,#000);color:var(--gold2);border-bottom:1px solid #2a2310;padding:0 12px;text-align:center}
+  .notice b{color:var(--gold)}
+  .app{display:flex;height:calc(100% - 34px)}
+  /* server rail */
+  .rail{width:72px;background:var(--rail);display:flex;flex-direction:column;align-items:center;padding:12px 0;gap:10px;border-right:1px solid #111}
+  .srv{width:48px;height:48px;border-radius:16px;display:grid;place-items:center;font:700 15px Cinzel,serif;
+    background:radial-gradient(circle at 30% 25%,#2b2410,#000);color:var(--gold);border:1px solid var(--gold3);box-shadow:0 0 18px #d4af3722}
+  .srv.off{border-color:#222;color:#444;box-shadow:none;background:#141416;font-family:Inter;font-size:18px}
+  /* channels */
+  .side{width:240px;background:var(--side);display:flex;flex-direction:column;border-right:1px solid #16161a}
+  .guild{height:56px;display:flex;align-items:center;padding:0 16px;border-bottom:1px solid #000;
+    font:700 15px Cinzel,serif;letter-spacing:.08em;color:var(--gold)}
+  .guild small{font:500 11px Inter;color:var(--muted);letter-spacing:0;margin-left:auto}
+  .cat{margin:18px 8px 4px 16px;font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--dim);text-transform:uppercase}
+  .ch{margin:1px 8px;padding:7px 10px;border-radius:6px;color:var(--muted);cursor:pointer;display:flex;gap:6px;align-items:center;font-weight:500;user-select:none}
+  .ch:hover{background:#1a1a1f;color:var(--text)}
+  .ch.on{background:#1f1b10;color:var(--gold2)}
+  .ch .h{color:var(--dim);font-size:18px;line-height:1}
+  .ch.on .h{color:var(--gold)}
+  .ch.voice{cursor:default}
+  .me{margin-top:auto;height:56px;background:#0b0b0d;display:flex;align-items:center;gap:10px;padding:0 12px;font-size:13px}
+  .av{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:13px;flex:none}
+  .me small{display:block;color:var(--muted);font-size:11px}
+  /* main */
+  .main{flex:1;display:flex;flex-direction:column;min-width:0}
+  .top{height:56px;display:flex;align-items:center;gap:10px;padding:0 18px;border-bottom:1px solid #000;box-shadow:0 1px 0 #ffffff08}
+  .top .h{color:var(--dim);font-size:22px}
+  .top b{font-weight:600}
+  .top span{color:var(--muted);font-size:13px;border-left:1px solid var(--line);padding-left:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .feeds{flex:1;overflow-y:auto;padding:12px 0 24px;scroll-behavior:smooth}
+  .feed{display:none}.feed.on{display:block}
+  .msg{display:flex;gap:14px;padding:6px 18px 6px 16px;animation:in .25s ease}
+  .msg:hover{background:#ffffff04}
+  @keyframes in{from{opacity:0;transform:translateY(4px)}to{opacity:1}}
+  .bot-av{width:40px;height:40px;border-radius:50%;flex:none;display:grid;place-items:center;font:700 14px Cinzel,serif;
+    background:radial-gradient(circle at 30% 25%,#3a2f0f,#000);color:var(--gold);border:1px solid var(--gold3)}
+  .body{min-width:0;flex:1}
+  .who{display:flex;align-items:center;gap:6px;font-weight:600}
+  .who .name{color:var(--gold2)}
+  .tag{font-size:10px;font-weight:700;background:var(--gold);color:#111;border-radius:4px;padding:1px 5px;letter-spacing:.02em}
+  .time{color:var(--dim);font-size:12px;font-weight:400}
+  .eph{font-size:12px;color:var(--muted);display:flex;gap:6px;align-items:center;margin-top:4px}
+  .eph i{font-style:normal;color:#6b8afd}
+  .txt{margin-top:2px;color:#d8d5ce}
+  .embed{margin-top:6px;max-width:520px;background:var(--embed);border-radius:6px;border-left:4px solid var(--gold);
+    padding:12px 16px 14px;position:relative;overflow:hidden}
+  .embed::after{content:"";position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(135deg,#d4af3710,transparent 40%)}
+  .e-author{font-size:12px;font-weight:600;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px}
+  .e-title{font:700 17px Cinzel,serif;letter-spacing:.04em;color:var(--gold2);margin-bottom:6px}
+  .e-desc{color:#d1cec6;font-size:14px}
+  .e-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px 16px;margin-top:10px}
+  .f-n{font-size:12px;font-weight:700;color:var(--gold);margin-bottom:2px}
+  .f-v{font-size:14px;color:#dcd9d2}
+  .e-foot{margin-top:12px;font-size:11px;color:var(--dim);display:flex;gap:6px;align-items:center}
+  .e-foot::before{content:"";width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 30% 30%,var(--gold2),var(--gold3))}
+  .bar{height:6px;background:#0b0b0d;border-radius:3px;overflow:hidden;margin-top:5px;border:1px solid #222}
+  .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold3),var(--gold2));transition:width .3s}
+  .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;max-width:520px}
+  .btn{border:0;border-radius:4px;padding:8px 16px;font:600 14px Inter;cursor:pointer;transition:filter .15s,transform .05s;color:#151105;
+    background:linear-gradient(180deg,var(--gold2),var(--gold));box-shadow:inset 0 -2px 0 #00000030}
+  .btn:hover{filter:brightness(1.08)} .btn:active{transform:translateY(1px)}
+  .btn.dark{background:#1d1d22;color:var(--gold2);border:1px solid #3a3220;box-shadow:none}
+  .btn.danger{background:#2a1314;color:#f1a5a2;border:1px solid #4a2022;box-shadow:none}
+  .btn:disabled{opacity:.45;cursor:not-allowed;filter:none}
+  .rank{width:100%;border-collapse:collapse;margin-top:8px;font-size:14px}
+  .rank td{padding:5px 4px;border-bottom:1px solid #222228}
+  .rank td:first-child{width:34px;text-align:center}
+  .rank td.p{text-align:right;font-weight:700;color:var(--gold2);font-variant-numeric:tabular-nums}
+  .rank td.vd{text-align:right;color:var(--muted);font-size:12px;width:70px}
+  .rank tr.you td{color:var(--gold2);background:#d4af370d}
+  .up{color:var(--green);font-size:11px;margin-left:4px}
+  .code{font-family:ui-monospace,Menlo,monospace;background:#0b0b0d;border:1px solid #2a2a30;border-radius:4px;padding:1px 6px;color:var(--gold2)}
+  .spoiler{background:#2a2a30;color:transparent;border-radius:3px;cursor:pointer;padding:0 4px;transition:.2s}
+  .spoiler.show{background:#0b0b0d;color:var(--gold2)}
+  .hint{max-width:520px;margin:6px 16px 0 70px;font-size:12px;color:var(--muted);border:1px dashed #3a3220;border-radius:6px;padding:8px 10px;background:#d4af3708}
+  .credit{font-size:11px;color:var(--dim);padding:0 16px 10px 70px}
+  .credit a{color:var(--gold3)}
+  /* mobile */
+  .tabs{display:none}
+  @media (max-width:820px){
+    .rail,.side{display:none}
+    .tabs{display:flex;gap:6px;overflow-x:auto;padding:8px 10px;border-bottom:1px solid #000;background:var(--side)}
+    .tabs .ch{margin:0;white-space:nowrap;padding:6px 10px;font-size:13px}
+    .top{height:46px}
+    .top span{display:none}
+    .msg{padding:6px 10px;gap:10px}
+    .bot-av{width:34px;height:34px;font-size:12px}
+    .hint,.credit{margin-left:54px;margin-right:10px;padding-left:10px}
+    .credit{padding-left:0}
+    .notice{font-size:11px}
+  }
+</style>
+</head>
+<body>
+<div class="notice">✦ <span><b>Prévia visual interativa</b> do bot da ORG MIRA. Os botões funcionam como simulação, sem conexão com o Discord.</span></div>
+<div class="app">
+  <nav class="rail">
+    <div class="srv">MIRA</div>
+    <div class="srv off">+</div>
+  </nav>
+  <aside class="side">
+    <div class="guild">ORG MIRA <small>Free Fire</small></div>
+    <div class="cat">Competitivo</div>
+    <div class="ch on" data-ch="filas"><span class="h">#</span>⚔・filas</div>
+    <div class="ch" data-ch="ranking"><span class="h">#</span>🏆・ranking</div>
+    <div class="ch" data-ch="resultados"><span class="h">#</span>📜・resultados</div>
+    <div class="cat">Staff</div>
+    <div class="ch" data-ch="admin"><span class="h">#</span>🛡・painel-admin</div>
+    <div class="cat" id="matchCat" style="display:none">Partidas ativas</div>
+    <div id="matchChans"></div>
+    <div class="me"><div class="av" style="background:#2b2410;color:var(--gold)">VC</div><div>Você<small>Jogador · ORG MIRA</small></div></div>
+  </aside>
+  <main class="main">
+    <div class="tabs">
+      <div class="ch on" data-ch="filas">⚔ filas</div>
+      <div class="ch" data-ch="ranking">🏆 ranking</div>
+      <div class="ch" data-ch="resultados">📜 resultados</div>
+      <div class="ch" data-ch="admin">🛡 admin</div>
+    </div>
+    <div class="top"><span class="h">#</span><b id="chName">⚔・filas</b><span id="chTopic">Escolha o modo e entre na fila. O bot monta a partida sozinho.</span></div>
+    <div class="feeds" id="feeds">
+      <div class="feed on" id="feed-filas"></div>
+      <div class="feed" id="feed-ranking"></div>
+      <div class="feed" id="feed-resultados"></div>
+      <div class="feed" id="feed-admin"></div>
+    </div>
+  </main>
+</div>
+
+<script>
+const CH = {
+  filas:{name:"⚔・filas",topic:"Escolha o modo e entre na fila. O bot monta a partida sozinho."},
+  ranking:{name:"🏆・ranking",topic:"Top da temporada, atualizado automaticamente após cada partida."},
+  resultados:{name:"📜・resultados",topic:"Histórico de partidas confirmadas."},
+  admin:{name:"🛡・painel-admin",topic:"Ferramentas da staff. Visível só para administradores."}
+};
+const NICKS=["Lince","Fênix_FF","Sombra7","Kaio.ff","Dama","Raposa","Trovão","Nix","Vulto","Jaguar","Cobra","Sniper.br","Lobo","Ônix","Falcão","Zéfiro"];
+const state={
+  queue:{1:[],2:[],3:[],4:[]}, inQueue:false, matchId:142, active:null,
+  ranking:[["Lince",1840,31,9],["Sombra7",1795,28,10],["Dama",1760,27,11],["Fênix_FF",1712,25,12],["Trovão",1680,24,13],
+           ["Raposa",1655,22,13],["Kaio.ff",1610,21,14],["Você",1580,19,13],["Nix",1545,18,15],["Vulto",1510,17,16]],
+  last:{}
+};
+const $=s=>document.querySelector(s);
+const now=()=>{const d=new Date();return "Hoje às "+String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0")};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
+const pad=n=>String(n).padStart(4,"0");
+
+function switchCh(id){
+  document.querySelectorAll(".ch[data-ch]").forEach(e=>e.classList.toggle("on",e.dataset.ch===id));
+  document.querySelectorAll(".feed").forEach(e=>e.classList.toggle("on",e.id==="feed-"+id));
+  $("#chName").textContent=CH[id].name; $("#chTopic").textContent=CH[id].topic;
+  $("#feeds").scrollTop=$("#feeds").scrollHeight;
+}
+document.querySelectorAll(".ch[data-ch]").forEach(e=>e.onclick=()=>switchCh(e.dataset.ch));
+
+function embedHTML(e){
+  let h=`<div class="embed">`;
+  if(e.author)h+=`<div class="e-author">${e.author}</div>`;
+  if(e.title)h+=`<div class="e-title">${e.title}</div>`;
+  if(e.desc)h+=`<div class="e-desc">${e.desc}</div>`;
+  if(e.html)h+=e.html;
+  if(e.fields)h+=`<div class="e-fields">${e.fields.map(f=>`<div><div class="f-n">${f[0]}</div><div class="f-v">${f[1]}</div></div>`).join("")}</div>`;
+  h+=`<div class="e-foot">ORG MIRA · Sistema de Partidas</div></div>`;
+  return h;
+}
+function post(feed,{embed,text,buttons,ephemeral}){
+  const m=document.createElement("div"); m.className="msg";
+  m.innerHTML=`<div class="bot-av">M</div><div class="body">
+    <div class="who"><span class="name">MIRA Bot</span><span class="tag">✓ BOT</span><span class="time">${now()}</span></div>
+    ${text?`<div class="txt">${text}</div>`:""}
+    <div class="slot">${embed?embedHTML(embed):""}</div>
+    <div class="row"></div>
+    ${ephemeral?`<div class="eph">👁 <span>Só você pode ver esta mensagem · <i>Ignorar mensagem</i></span></div>`:""}
+  </div>`;
+  const row=m.querySelector(".row");
+  (buttons||[]).forEach(b=>{const el=document.createElement("button");el.className="btn "+(b.cls||"");el.textContent=b.label;el.onclick=()=>b.on(el,m);row.appendChild(el)});
+  if(!buttons||!buttons.length)row.remove();
+  $("#feed-"+feed).appendChild(m);
+  if($("#feed-"+feed).classList.contains("on"))$("#feeds").scrollTop=$("#feeds").scrollHeight;
+  return m;
+}
+const setEmbed=(m,e)=>m.querySelector(".slot").innerHTML=embedHTML(e);
+const disable=m=>m.querySelectorAll(".btn").forEach(b=>b.disabled=true);
+
+/* ---------- FILAS ---------- */
+function queueEmbed(){
+  return {author:"Central de Filas",title:"✦ Escolha seu modo",
+    desc:"Clique no modo para entrar na fila. Quando completar, o bot sorteia os times, cria canais privados e avisa todo mundo.",
+    html:`<div class="e-fields">${[1,2,3,4].map(n=>{const t=n*2,q=state.queue[n].length;
+      return `<div><div class="f-n">${n}v${n}</div><div class="f-v">${q}/${t} na fila</div><div class="bar"><i style="width:${q/t*100}%"></i></div></div>`}).join("")}</div>`};
+}
+let queueMsg;
+function renderQueue(){setEmbed(queueMsg,queueEmbed())}
+function join(n){
+  if(state.inQueue||state.active){post("filas",{ephemeral:true,text:"⚠️ Você já está em uma fila ou partida. Termine ela antes de entrar em outra."});return}
+  state.inQueue=true;
+  const total=n*2, others=shuffle(NICKS.filter(x=>x!=="Você"));
+  state.queue[n]=["Você"]; renderQueue();
+  post("filas",{ephemeral:true,text:`✅ Você entrou na fila <b>${n}v${n}</b>. Aviso assim que a partida estiver pronta.`,
+    buttons:[{label:"Sair da fila",cls:"dark",on:(b,m)=>{clearInterval(t);state.queue[n]=[];state.inQueue=false;renderQueue();disable(m);post("filas",{ephemeral:true,text:"Você saiu da fila."})}}]});
+  let i=0;
+  const t=setInterval(()=>{
+    if(state.queue[n].length>=total){clearInterval(t);return}
+    state.queue[n].push(others[i++]);renderQueue();
+    if(state.queue[n].length>=total){clearInterval(t);setTimeout(()=>createMatch(n),500)}
+  },650);
+}
+function createMatch(n){
+  const players=shuffle(state.queue[n]); state.queue[n]=[]; state.inQueue=false; renderQueue();
+  const id=++state.matchId, A=players.slice(0,n), B=players.slice(n), host=pick(A);
+  const room={id:String(Math.floor(10000000+Math.random()*89999999)),pw:"mira"+Math.floor(10+Math.random()*89)};
+  state.active={id,n,A,B,host,room};
+  $("#matchCat").style.display="block";
+  $("#matchChans").innerHTML=`<div class="ch" style="cursor:default"><span class="h">🔒</span>partida-${pad(id)}</div>
+    <div class="ch voice"><span class="h">🔊</span>Partida ${pad(id)}</div>`;
+  const fmt=t=>t.map(p=>p===host?`👑 ${p}`:p==="Você"?`<b style="color:var(--gold2)">Você</b>`:p).join("<br>");
+  post("filas",{text:`📣 ${players.filter(p=>p!=="Você").slice(0,3).map(p=>"@"+p).join(" ")} e <b>@Você</b>, sua partida está pronta!`,
+    embed:{author:`Partida #${pad(id)} · ${n}v${n}`,title:"⚔ Partida formada",
+      fields:[["🟡 Time Ouro",fmt(A)],["⚫ Time Preto",fmt(B)],["👑 Host",host],["Canais criados",`🔒 #partida-${pad(id)}<br>🔊 Partida ${pad(id)}`]]}});
+  setTimeout(()=>{
+    post("filas",{ephemeral:true,embed:{author:"Sala personalizada",title:"🔑 ID e senha da sala",
+      desc:`O host <b>${host}</b> registrou a sala no Free Fire. Só os ${n*2} jogadores desta partida recebem estes dados.`,
+      html:`<div class="e-fields"><div><div class="f-n">ID da sala</div><div class="f-v"><span class="spoiler" onclick="this.classList.add('show')">${room.id}</span></div></div>
+            <div><div class="f-n">Senha</div><div class="f-v"><span class="spoiler" onclick="this.classList.add('show')">${room.pw}</span></div></div></div>
+            <div class="e-desc" style="margin-top:8px;font-size:12px;color:var(--muted)">Toque nos campos para revelar.</div>`}});
+    reportPanel();
+  },900);
+}
+function reportPanel(){
+  const M=state.active;
+  post("filas",{embed:{author:`Partida #${pad(M.id)}`,title:"🏁 Reportar resultado",
+    desc:"Ao final, um jogador de cada time confirma o vencedor. Se os dois lados concordarem, o ranking é atualizado na hora. Se houver conflito, a staff decide."},
+    buttons:[
+      {label:"🟡 Time Ouro venceu",on:(b,m)=>report(m,"A")},
+      {label:"⚫ Time Preto venceu",cls:"dark",on:(b,m)=>report(m,"B")},
+      {label:"Contestar",cls:"danger",on:(b,m)=>{disable(m);post("filas",{embed:{author:`Partida #${pad(M.id)}`,title:"⚖ Resultado em análise",
+        desc:"A partida foi enviada para a staff em #painel-admin. Nenhum ponto foi alterado até a decisão."}});
+        post("admin",{embed:{author:"Alerta",title:`⚠ Contestação · Partida #${pad(M.id)}`,desc:"Os times reportaram resultados diferentes. Decida abaixo."},
+          buttons:[{label:"Dar vitória ao Time Ouro",on:(b2,m2)=>{disable(m2);finish("A",true)}},{label:"Dar vitória ao Time Preto",cls:"dark",on:(b2,m2)=>{disable(m2);finish("B",true)}}]});
+        endMatchChans();}}
+    ]});
+}
+function report(m,w){
+  disable(m);
+  const M=state.active, name=w==="A"?"Time Ouro":"Time Preto", other=w==="A"?"Time Preto":"Time Ouro";
+  setEmbed(m,{author:`Partida #${pad(M.id)}`,title:"🏁 Reportar resultado",desc:`<b>Você</b> reportou vitória do <b>${name}</b>.<br>⏳ Aguardando confirmação do ${other}…`});
+  setTimeout(()=>{setEmbed(m,{author:`Partida #${pad(M.id)}`,title:"✅ Resultado confirmado",desc:`Os dois times confirmaram: vitória do <b>${name}</b>. Ranking atualizado.`});finish(w,false)},1400);
+}
+function endMatchChans(){$("#matchChans").innerHTML="";$("#matchCat").style.display="none"}
+function finish(w,byAdmin){
+  const M=state.active; if(!M)return;
+  const win=w==="A"?M.A:M.B, lose=w==="A"?M.B:M.A;
+  state.last={};
+  state.ranking.forEach(r=>{if(win.includes(r[0])){r[1]+=25;r[2]++;state.last[r[0]]="+25"} else if(lose.includes(r[0])){r[1]-=15;r[3]++;state.last[r[0]]="−15"}});
+  state.ranking.sort((a,b)=>b[1]-a[1]);
+  renderRanking();
+  post("resultados",{embed:{author:`Partida #${pad(M.id)} · ${M.n}v${M.n}`,title:`🏆 Vitória do ${w==="A"?"Time Ouro":"Time Preto"}`,
+    fields:[["Vencedores",win.join("<br>")],["Derrotados",lose.join("<br>")],["Pontos","+25 / −15"],["Confirmado por",byAdmin?"Staff":"Os dois times"]]}});
+  post("filas",{ephemeral:true,text:`📊 Seu ranking foi atualizado: <b>${state.last["Você"]||"0"} pts</b>. Veja em #🏆・ranking.<br>🧹 Os canais da partida foram apagados automaticamente.`});
+  state.active=null; endMatchChans();
+}
+
+/* ---------- RANKING ---------- */
+let rankMsg;
+function rankEmbed(){
+  const med=["🥇","🥈","🥉"];
+  return {author:"Temporada 1",title:"🏆 Ranking ORG MIRA",
+    html:`<table class="rank">${state.ranking.map((r,i)=>`<tr class="${r[0]==="Você"?"you":""}"><td>${med[i]||i+1}</td><td>${r[0]}${state.last[r[0]]?`<span class="up" style="color:${state.last[r[0]][0]==="+"?"var(--green)":"var(--red)"}">${state.last[r[0]]}</span>`:""}</td><td class="vd">${r[2]}V · ${r[3]}D</td><td class="p">${r[1]}</td></tr>`).join("")}</table>`};
+}
+function renderRanking(){setEmbed(rankMsg,rankEmbed())}
+
+/* ---------- ADMIN ---------- */
+function adminPanel(){
+  post("admin",{embed:{author:"Somente staff",title:"🛡 Painel de Administração",
+    desc:"Controle das filas, partidas e da temporada sem precisar digitar comandos."},
+    buttons:[
+      {label:"Cancelar partida",cls:"danger",on:()=>{if(!state.active){post("admin",{ephemeral:true,text:"Nenhuma partida ativa agora. Forme uma em #filas para testar."});return}
+        const id=state.active.id;state.active=null;endMatchChans();post("admin",{ephemeral:true,text:`🗑 Partida #${pad(id)} cancelada. Canais apagados e jogadores avisados. Nenhum ponto alterado.`})}},
+      {label:"Corrigir resultado",cls:"dark",on:()=>post("admin",{ephemeral:true,text:"✏️ Escolha a partida pelo número e o vencedor correto. O bot desfaz os pontos antigos e aplica os novos."})},
+      {label:"Remover da fila",cls:"dark",on:()=>post("admin",{ephemeral:true,text:"👤 Selecione o jogador. Ele sai da fila e recebe uma mensagem privada com o motivo."})},
+      {label:"Resetar temporada",on:(b,m)=>{post("admin",{ephemeral:true,text:"Tem certeza? O ranking atual será arquivado e todos voltam a 1500 pts.",
+        buttons:[{label:"Confirmar reset",cls:"danger",on:(b2,m2)=>{disable(m2);state.ranking.forEach(r=>{r[1]=1500;r[2]=0;r[3]=0});state.last={};renderRanking();
+          post("admin",{ephemeral:true,text:"✅ Temporada resetada. O ranking anterior foi salvo no histórico."});
+          post("ranking",{text:"📢 <b>Nova temporada começou!</b> Todos voltam a 1500 pts. Boa sorte."})}},
+          {label:"Cancelar",cls:"dark",on:(b2,m2)=>disable(m2)}]})}}
+    ]});
+}
+
+/* ---------- INIT ---------- */
+queueMsg=post("filas",{embed:queueEmbed(),buttons:[1,2,3,4].map(n=>({label:`${n}v${n}`,on:()=>join(n)}))});
+document.getElementById("feed-filas").insertAdjacentHTML("beforeend",`<div class="hint">👆 Teste: clique em um modo. Os outros jogadores entram sozinhos na fila, a partida é montada e você pode reportar o resultado.</div>`);
+rankMsg=post("ranking",{embed:rankEmbed()});
+post("resultados",{embed:{author:"Partida #0142 · 2v2",title:"🏆 Vitória do Time Preto",fields:[["Vencedores","Lince<br>Dama"],["Derrotados","Nix<br>Vulto"],["Pontos","+25 / −15"],["Confirmado por","Os dois times"]]}});
+adminPanel();
+document.querySelectorAll(".feed").forEach(f=>f.insertAdjacentHTML("beforeend",""));
+document.getElementById("feeds").insertAdjacentHTML("beforeend",`<div class="credit">Prévia desenvolvida por Everton Ferreira · <a href="https://github.com/he445" target="_blank" rel="noopener">github.com/he445</a></div>`);
+</script>
+</body>
+</html>
